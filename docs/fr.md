@@ -36,10 +36,13 @@ choisi par défaut et rien n'est téléchargé.
 1. Ouvrez l'onglet **Configuration** de l'intégration.
 2. Choisissez le **modèle** : un modèle 40m dans votre langue (le meilleur
    choix), le modèle multilingue (choisissez alors sa **langue**), ou Phonon
-   31m pour l'anglais sans compte.
+   31m pour l'anglais sans compte. Les modèles 40m parlent allemand, anglais,
+   arabe, coréen, espagnol, finnois, français, hindi, italien, japonais,
+   néerlandais, norvégien, polonais, portugais et suédois ; le multilingue
+   parle français, anglais, allemand, espagnol et portugais.
 3. Pour un modèle 40m, collez votre **token Hugging Face**. Il ne sert qu'au
    téléchargement et n'est jamais transmis au moteur vocal.
-4. Choisissez la **voix** : la voix du modèle, ou l'une des 102 voix du
+4. Choisissez la **voix** : la voix du modèle, ou l'une des 160 voix du
    catalogue Phonon. Écoutez-les d'abord sur la
    [page de démonstration des voix](https://bertrandda.github.io/gladys-phonon/),
    qui indique le nom exact à choisir dans la liste. Toutes les voix

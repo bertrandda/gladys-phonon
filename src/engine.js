@@ -42,13 +42,25 @@ const NOT_CONFIGURED = {
   fr: 'Aucun modèle sélectionné : choisissez un modèle Phonon dans la configuration, puis enregistrez. Gladys ne peut pas parler d’ici là.',
 };
 
-// Sentence spoken by the "Test the voice" action when none is given.
-const TEST_SENTENCES = {
+// Sentence spoken by the "Test the voice" action when none is given, in the
+// language of each model (test/manifest.test.js checks none is missing). The
+// name is transcribed in the scripts whose models may not read Latin letters.
+export const TEST_SENTENCES = {
   fr: 'Bonjour, je suis la voix de Gladys.',
   en: 'Hello, I am the voice of Gladys.',
   de: 'Hallo, ich bin die Stimme von Gladys.',
   es: 'Hola, soy la voz de Gladys.',
   pt: 'Olá, eu sou a voz da Gladys.',
+  ar: 'مرحبًا، أنا صوت غلاديس.',
+  nl: 'Hallo, ik ben de stem van Gladys.',
+  fi: 'Hei, olen Gladysin ääni.',
+  hi: 'नमस्ते, मैं ग्लैडिस की आवाज़ हूँ।',
+  it: 'Ciao, sono la voce di Gladys.',
+  ja: 'こんにちは、私はグラディスの声です。',
+  ko: '안녕하세요, 저는 글래디스의 목소리입니다.',
+  no: 'Hei, jeg er stemmen til Gladys.',
+  pl: 'Cześć, jestem głosem Gladys.',
+  sv: 'Hej, jag är Gladys röst.',
 };
 
 const percent = (loaded, total) =>

@@ -7,7 +7,9 @@
 // `model` field of the configuration (see the manifest).
 // -----------------------------------------------------------------------------
 
-export const SUPPORTED_LANGUAGES = ['fr', 'en', 'de', 'es', 'pt'];
+// The languages of the multilingual model: the single-language 40m models
+// cover more (src/voiceLabels.js names them all).
+export const MULTILINGUAL_LANGUAGES = ['fr', 'en', 'de', 'es', 'pt'];
 
 const NC = 'CC BY-NC 4.0';
 
@@ -53,10 +55,90 @@ export const MODELS = [
     gated: true,
   },
   {
+    id: 'phonon-40m-ar',
+    repo: 'gradium/phonon-40m-ar',
+    label: 'Phonon 40m · العربية',
+    languages: ['ar'],
+    license: NC,
+    gated: true,
+  },
+  {
+    id: 'phonon-40m-nl',
+    repo: 'gradium/phonon-40m-nl',
+    label: 'Phonon 40m · Nederlands',
+    languages: ['nl'],
+    license: NC,
+    gated: true,
+  },
+  {
+    id: 'phonon-40m-fi',
+    repo: 'gradium/phonon-40m-fi',
+    label: 'Phonon 40m · Suomi',
+    languages: ['fi'],
+    license: NC,
+    gated: true,
+  },
+  {
+    id: 'phonon-40m-hi',
+    repo: 'gradium/phonon-40m-hi',
+    label: 'Phonon 40m · हिन्दी',
+    languages: ['hi'],
+    license: NC,
+    gated: true,
+  },
+  {
+    id: 'phonon-40m-it',
+    repo: 'gradium/phonon-40m-it',
+    label: 'Phonon 40m · Italiano',
+    languages: ['it'],
+    license: NC,
+    gated: true,
+  },
+  {
+    id: 'phonon-40m-ja',
+    repo: 'gradium/phonon-40m-ja',
+    label: 'Phonon 40m · 日本語',
+    languages: ['ja'],
+    license: NC,
+    gated: true,
+  },
+  {
+    id: 'phonon-40m-ko',
+    repo: 'gradium/phonon-40m-ko',
+    label: 'Phonon 40m · 한국어',
+    languages: ['ko'],
+    license: NC,
+    gated: true,
+  },
+  {
+    id: 'phonon-40m-no',
+    repo: 'gradium/phonon-40m-no',
+    label: 'Phonon 40m · Norsk',
+    languages: ['no'],
+    license: NC,
+    gated: true,
+  },
+  {
+    id: 'phonon-40m-pl',
+    repo: 'gradium/phonon-40m-pl',
+    label: 'Phonon 40m · Polski',
+    languages: ['pl'],
+    license: NC,
+    gated: true,
+  },
+  {
+    id: 'phonon-40m-sv',
+    repo: 'gradium/phonon-40m-sv',
+    label: 'Phonon 40m · Svenska',
+    languages: ['sv'],
+    license: NC,
+    gated: true,
+  },
+  {
     id: 'phonon-40m-multilingual',
     repo: 'gradium/phonon-40m-multilingual',
     label: 'Phonon 40m · Multilingual',
-    languages: SUPPORTED_LANGUAGES,
+    languages: MULTILINGUAL_LANGUAGES,
     license: NC,
     gated: true,
   },
