@@ -4,10 +4,11 @@ An external integration of type `tts` for [Gladys Assistant](https://gladysassis
 speaks with Gradium's [Phonon](https://huggingface.co/gradium) text-to-speech models, **offline**,
 on the Gladys machine.
 
-- 7 models: Phonon 40m in French, English, German, Spanish, Portuguese and multilingual, and
-  Phonon 31m in English. The administrator chooses one after installing: none is selected by
-  default.
-- 102 ready-made voices from the [Phonon voice catalog](https://huggingface.co/gradium/phonon-voices),
+- 17 models: Phonon 40m in 15 languages (Arabic, Dutch, English, Finnish, French, German, Hindi,
+  Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Spanish and Swedish), Phonon 40m
+  multilingual (French, English, German, Spanish and Portuguese), and Phonon 31m in English. The
+  administrator chooses one after installing: none is selected by default.
+- 160 ready-made voices from the [Phonon voice catalog](https://huggingface.co/gradium/phonon-voices),
   to [listen to on the demo page](https://bertrandda.github.io/gladys-phonon/), plus custom voices
   from [Gradium Studio](https://studio.gradium.ai/).
 - Once the model and the voice are downloaded, no internet access is needed.

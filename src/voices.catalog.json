@@ -1,6 +1,6 @@
 {
   "repo": "gradium/phonon-voices",
-  "sha": "0ee17205f254b5abc43b266c8a0f215565c352f7",
+  "sha": "bedb08b99d9e5470eb17fc0005b0049c7e54f748",
   "voices": [
     {
       "voice_id": "aXMVwiUhITMrwPzd",
@@ -1734,6 +1734,992 @@
         "40m": "samples/40m/pt/pt-br/male/4_vitor_mWgyMRkFED70QxQv/happy_01.ogg",
         "31m": "samples/31m/pt/pt-br/male/4_vitor_mWgyMRkFED70QxQv/happy_01.ogg",
         "default": "samples/pt/pt-br/male/4_vitor_mWgyMRkFED70QxQv.ogg"
+      }
+    },
+    {
+      "voice_id": "tXOcU3EZ6Iigoooy",
+      "name": "Ammar",
+      "language": "ar",
+      "locale": "ar",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Warm, rounded Standard Arabic voice, patient and attentive at a mid-range pitch. Suits support lines and careful step-by-step help.",
+      "filename": "voices/tXOcU3EZ6Iigoooy.safetensors",
+      "size": 256136,
+      "sha256": "17dd0f5fb8e877759bb7cdce83eaa6fead38cd3e212e1af8844384026efe74ca",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ar/ar/male/1_ammar_tXOcU3EZ6Iigoooy.ogg"
+      }
+    },
+    {
+      "voice_id": "RX79B6PN2qWr6sGA",
+      "name": "Asma",
+      "language": "ar",
+      "locale": "ar",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Bright, clear and smooth Standard Arabic voice in a higher register, warm and friendly. Fits customer service, bookings and conversational assistants.",
+      "filename": "voices/RX79B6PN2qWr6sGA.safetensors",
+      "size": 256136,
+      "sha256": "79dc9413db6aa977d0afb20a836f6ac411a200432372a8296f36de9f8d6c60b3",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ar/ar/female/1_asma_RX79B6PN2qWr6sGA.ogg"
+      }
+    },
+    {
+      "voice_id": "mEJ34ERFCMzvH7hM",
+      "name": "Bilal",
+      "language": "ar",
+      "locale": "ar",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Warm, rounded Standard Arabic voice, polite and composed. Suits formal customer support, greetings and calls that need courtesy.",
+      "filename": "voices/mEJ34ERFCMzvH7hM.safetensors",
+      "size": 256136,
+      "sha256": "e91dd1848ebc6d4d961cddd542bd953d2fd8a23fda7749ace0aedc94982a9881",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ar/ar/male/2_bilal_mEJ34ERFCMzvH7hM.ogg"
+      }
+    },
+    {
+      "voice_id": "wqZDmYnNtlsuBaDn",
+      "name": "Suhaib",
+      "language": "ar",
+      "locale": "ar",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Textured, slightly rough Standard Arabic voice, warm and friendly. A characterful sound for customer service and conversational agents.",
+      "filename": "voices/wqZDmYnNtlsuBaDn.safetensors",
+      "size": 256136,
+      "sha256": "55a41a846b5710a8fdc494db066fde70c925e690155bdd9d449e6987559fe91e",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ar/ar/male/3_suhaib_wqZDmYnNtlsuBaDn.ogg"
+      }
+    },
+    {
+      "voice_id": "ZNlfF1JSkEzvVvzA",
+      "name": "Tala",
+      "language": "ar",
+      "locale": "ar",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Slightly husky with a lower pitch, steady and genuinely friendly.",
+      "filename": "voices/ZNlfF1JSkEzvVvzA.safetensors",
+      "size": 256136,
+      "sha256": "1ed830baa227bdfe8746f99f1340884750f806a99d8db4a4e9bc6218e70ea69c",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ar/ar/female/3_tala_ZNlfF1JSkEzvVvzA.ogg"
+      }
+    },
+    {
+      "voice_id": "PUoFLcuDs7uLLVcB",
+      "name": "Zainab",
+      "language": "ar",
+      "locale": "ar",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Dark, weighty Standard Arabic voice, calm and reassuring. A composed sound for customer service, refunds and serious account matters.",
+      "filename": "voices/PUoFLcuDs7uLLVcB.safetensors",
+      "size": 256136,
+      "sha256": "d2b827316eb59fd58692d02fbd365ea9c6a32ca47eda4a2b065395e67bdb74e1",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ar/ar/female/2_zainab_PUoFLcuDs7uLLVcB.ogg"
+      }
+    },
+    {
+      "voice_id": "lrAO0rYsFwoBIdpH",
+      "name": "Annemiek",
+      "language": "nl",
+      "locale": "nl-nl",
+      "gender": "female",
+      "age": "Middle-age",
+      "description": "Crisp and composed, with a mid-high register and polished articulation that keeps every figure easy to follow.",
+      "filename": "voices/lrAO0rYsFwoBIdpH.safetensors",
+      "size": 256136,
+      "sha256": "04081809a59fdab459d49fc4f830fdb2584b07e93ce0569b3460063b89b4c3c6",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/nl/nl-nl/female/3_annemiek_lrAO0rYsFwoBIdpH.ogg"
+      }
+    },
+    {
+      "voice_id": "xHb5UQPRvbzBPuhX",
+      "name": "Eva",
+      "language": "nl",
+      "locale": "nl-nl",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Attentive and upbeat, with a higher tone that keeps service calls light. Fits help desks, bookings and order updates.",
+      "filename": "voices/xHb5UQPRvbzBPuhX.safetensors",
+      "size": 256136,
+      "sha256": "ff59d8de823ea712e3af050198d42bfdcee3c9065d90ca675d5059124c0a2191",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/nl/nl-nl/female/2_eva_xHb5UQPRvbzBPuhX.ogg"
+      }
+    },
+    {
+      "voice_id": "TMGTBijOEMQhDd6x",
+      "name": "Ingrid",
+      "language": "nl",
+      "locale": "nl-nl",
+      "gender": "female",
+      "age": "Middle-age",
+      "description": "Easygoing and chatty, with a higher, lively tone. Made for podcasts, interviews and long conversations.",
+      "filename": "voices/TMGTBijOEMQhDd6x.safetensors",
+      "size": 256136,
+      "sha256": "e8c1da0228eda6156c78af6538d70a5a79d3160e2af59a37eb45c5800aa07172",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/nl/nl-nl/female/1_ingrid_TMGTBijOEMQhDd6x.ogg"
+      }
+    },
+    {
+      "voice_id": "bdMubAaVnuVJ9YoF",
+      "name": "Maarten",
+      "language": "nl",
+      "locale": "nl-nl",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Low and silky, this composed voice speaks at an even pace and sounds steady from greeting to goodbye.",
+      "filename": "voices/bdMubAaVnuVJ9YoF.safetensors",
+      "size": 256136,
+      "sha256": "7a6324fb60d7d40ff6e03dd64205a16a218e06db4dd1a1d4a2cf73f74c4d76c2",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/nl/nl-nl/male/3_maarten_bdMubAaVnuVJ9YoF.ogg"
+      }
+    },
+    {
+      "voice_id": "7PHhi7FbtTtc6KqE",
+      "name": "Rutger",
+      "language": "nl",
+      "locale": "nl-nl",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Reassuring and measured. Built for support lines, account questions and calls that need a level head.",
+      "filename": "voices/7PHhi7FbtTtc6KqE.safetensors",
+      "size": 256136,
+      "sha256": "c7846b8a16a74d52c2c40a8ec5a1293e24d6912650ce77305fbf876cfafa24fa",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/nl/nl-nl/male/2_rutger_7PHhi7FbtTtc6KqE.ogg"
+      }
+    },
+    {
+      "voice_id": "VsPYagmioRP34WvJ",
+      "name": "Thijs",
+      "language": "nl",
+      "locale": "nl-nl",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Calm and patient, a higher-pitched Dutch agent who explains things one step at a time.",
+      "filename": "voices/VsPYagmioRP34WvJ.safetensors",
+      "size": 256136,
+      "sha256": "211b5b4fa9536a3461ddb5e93665e17c3708dfe4a1a12ebbe5bab74c9fd31f07",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/nl/nl-nl/male/1_thijs_VsPYagmioRP34WvJ.ogg"
+      }
+    },
+    {
+      "voice_id": "GaFJ6DaiBtM9Q0ur",
+      "name": "Aino",
+      "language": "fi",
+      "locale": "fi-fi",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Bright, welcoming young Finnish voice with a dry, direct delivery that sits a little low. Clear and efficient for customer service lines.",
+      "filename": "voices/GaFJ6DaiBtM9Q0ur.safetensors",
+      "size": 256136,
+      "sha256": "af4570a89e2c813aade6032a88307bbb59421a9bf4624483fd7cd022985b0bff",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/fi/fi-fi/female/2_aino_GaFJ6DaiBtM9Q0ur.ogg"
+      }
+    },
+    {
+      "voice_id": "gfk9VOQEKFfIIUez",
+      "name": "Emmi",
+      "language": "fi",
+      "locale": "fi-fi",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Cheerful, upbeat young Finnish voice with a bright, crisp sound. Lively and easy to follow, suited to friendly support chats and order updates.",
+      "filename": "voices/gfk9VOQEKFfIIUez.safetensors",
+      "size": 256136,
+      "sha256": "07866ea371a5799aa3096a3338bd36a166c75af7ee9363bf40b76385e6edd82b",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/fi/fi-fi/female/1_emmi_gfk9VOQEKFfIIUez.ogg"
+      }
+    },
+    {
+      "voice_id": "CcbGTEi5TjGqfxy8",
+      "name": "Juha",
+      "language": "fi",
+      "locale": "fi-fi",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Calm Finnish voice with a soft, breathy texture and a reassuring manner. Relaxed and approachable for customer service and conversational support.",
+      "filename": "voices/CcbGTEi5TjGqfxy8.safetensors",
+      "size": 256136,
+      "sha256": "52f8324afc82fb801dc868ea6381ed154668fabbd0af7c8a46e3cfd19c5652ff",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/fi/fi-fi/male/3_juha_CcbGTEi5TjGqfxy8.ogg"
+      }
+    },
+    {
+      "voice_id": "FNNORZdLMmuYp91E",
+      "name": "Petri",
+      "language": "fi",
+      "locale": "fi-fi",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Calm and reassuring, pitched mid-high with a silky, steady delivery that keeps routine calls pleasant.",
+      "filename": "voices/FNNORZdLMmuYp91E.safetensors",
+      "size": 256136,
+      "sha256": "a829bcc381af9700486d13a55f94d84121cce186658f83f9f728fb98f3226f95",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/fi/fi-fi/male/2_petri_FNNORZdLMmuYp91E.ogg"
+      }
+    },
+    {
+      "voice_id": "NdveHDEwQSnuPmlA",
+      "name": "Sami",
+      "language": "fi",
+      "locale": "fi-fi",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Rich, resonant Finnish voice pitched on the higher side, calm and reassuring. Warm presence for customer service calls and friendly conversation.",
+      "filename": "voices/NdveHDEwQSnuPmlA.safetensors",
+      "size": 256136,
+      "sha256": "f44472c9c9a037c4ccb07c6ec3087db837c4999fc75e25f9670c9d773ed41146",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/fi/fi-fi/male/1_sami_NdveHDEwQSnuPmlA.ogg"
+      }
+    },
+    {
+      "voice_id": "jVVCNYgum8HHwQ3e",
+      "name": "Aditya",
+      "language": "hi",
+      "locale": "hi-in",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Deep, low Standard Hindi voice with a steady, dry and direct delivery. Confident and trustworthy, suited to support lines where clear answers matter.",
+      "filename": "voices/jVVCNYgum8HHwQ3e.safetensors",
+      "size": 256136,
+      "sha256": "6991094afbad4fbbe82237bbc348546add4808f6c5293163a9beab1754d8d910",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/hi/hi-in/male/2_aditya_jVVCNYgum8HHwQ3e.ogg"
+      }
+    },
+    {
+      "voice_id": "SQgpIzX5a9SGAWKG",
+      "name": "Neha",
+      "language": "hi",
+      "locale": "hi-in",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Soft, gentle Standard Hindi voice with a patient, attentive manner. Calm and easy to follow, suited to support calls that need care.",
+      "filename": "voices/SQgpIzX5a9SGAWKG.safetensors",
+      "size": 256136,
+      "sha256": "739dbd35afca366cec87b9da4ab6393426f145d49682e0c0585eff90f9c7cea0",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/hi/hi-in/female/1_neha_SQgpIzX5a9SGAWKG.ogg"
+      }
+    },
+    {
+      "voice_id": "jFWJL3QSYTW93PXP",
+      "name": "Priya",
+      "language": "hi",
+      "locale": "hi-in",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Bright, welcoming Standard Hindi voice, lower than most, with a dry, direct delivery. Clear and approachable, suited to customer support calls.",
+      "filename": "voices/jFWJL3QSYTW93PXP.safetensors",
+      "size": 256136,
+      "sha256": "c2716c4eaafb40cb4746e655d9ca1b685314741920f78d708688a6a6e3e3ae89",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/hi/hi-in/female/2_priya_jFWJL3QSYTW93PXP.ogg"
+      }
+    },
+    {
+      "voice_id": "PvPzJDkSRwW4LuQK",
+      "name": "Rahul",
+      "language": "hi",
+      "locale": "hi-in",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Soft, gentle Standard Hindi voice with a steady, trustworthy manner. Warm without being loud, suited to customer support and everyday help.",
+      "filename": "voices/PvPzJDkSRwW4LuQK.safetensors",
+      "size": 256136,
+      "sha256": "aeea984ba50a98b0cefd22b87b6375c525c6e1b82cb367c65966258975cc01d7",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/hi/hi-in/male/3_rahul_PvPzJDkSRwW4LuQK.ogg"
+      }
+    },
+    {
+      "voice_id": "kZLaGesrIKfpKwyV",
+      "name": "Shreya",
+      "language": "hi",
+      "locale": "hi-in",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Breathy, unhurried Standard Hindi voice with a patient, attentive manner. Soft and reassuring, made for customer service and step by step help.",
+      "filename": "voices/kZLaGesrIKfpKwyV.safetensors",
+      "size": 256136,
+      "sha256": "8f7ffc3bc7c4c924cf93b857cec09eebb7a263c92ca03a32aa666d3d739183ab",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/hi/hi-in/female/3_shreya_kZLaGesrIKfpKwyV.ogg"
+      }
+    },
+    {
+      "voice_id": "Rvx7upiOiOQ1q1mC",
+      "name": "Siddharth",
+      "language": "hi",
+      "locale": "hi-in",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Warm, friendly Standard Hindi voice with a rich, resonant tone and an easy, positive manner. Suited to customer service and conversational assistants.",
+      "filename": "voices/Rvx7upiOiOQ1q1mC.safetensors",
+      "size": 256136,
+      "sha256": "220bfa27601395abafcc9fa789688a1e912100cab1a9058b9fd61f8561bd0840",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/hi/hi-in/male/1_siddharth_Rvx7upiOiOQ1q1mC.ogg"
+      }
+    },
+    {
+      "voice_id": "G6wDuPnpBxf1NQIz",
+      "name": "Corrado",
+      "language": "it",
+      "locale": "it-it",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Calm and reassuring, with a slightly husky texture and a steady, even pace that keeps calls easy to follow.",
+      "filename": "voices/G6wDuPnpBxf1NQIz.safetensors",
+      "size": 256136,
+      "sha256": "5732cf99ba1a954c58dadadba17530ce238927dc7bd5212aab9d8e36d7870b60",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/it/it-it/male/3_corrado_G6wDuPnpBxf1NQIz.ogg"
+      }
+    },
+    {
+      "voice_id": "1QupXFbRKqU8ni74",
+      "name": "Francesca",
+      "language": "it",
+      "locale": "it-it",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Light, airy Italian voice, patient and attentive, with a calm, easy rhythm. Suits customer support and account help.",
+      "filename": "voices/1QupXFbRKqU8ni74.safetensors",
+      "size": 256136,
+      "sha256": "3a5cc951d8efad5101223c1f328c6165f5eff0d1d434089ab14eded10931463d",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/it/it-it/female/3_francesca_1QupXFbRKqU8ni74.ogg"
+      }
+    },
+    {
+      "voice_id": "63hMklyfBFgOe0Im",
+      "name": "Giulia",
+      "language": "it",
+      "locale": "it-it",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Confident, helpful Italian voice with a slightly rough, textured edge. Clear and direct, for support calls and order updates.",
+      "filename": "voices/63hMklyfBFgOe0Im.safetensors",
+      "size": 256136,
+      "sha256": "35883a600139dd2af12590bdf11679934583ce5ce9a51056fa7cbd0d1d1c28b8",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/it/it-it/female/1_giulia_63hMklyfBFgOe0Im.ogg"
+      }
+    },
+    {
+      "voice_id": "BxI28qurKTzagdm8",
+      "name": "Luca",
+      "language": "it",
+      "locale": "it-it",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Steady, trustworthy Italian male voice, dry and direct without sounding cold. Suits account support and billing questions.",
+      "filename": "voices/BxI28qurKTzagdm8.safetensors",
+      "size": 256136,
+      "sha256": "6d4cb42e7a8ad5fa057aa3e5e8806b550bfafeedd6a04b4342acf87071c9ef4c",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/it/it-it/male/1_luca_BxI28qurKTzagdm8.ogg"
+      }
+    },
+    {
+      "voice_id": "WBWFrHMTL955tQO7",
+      "name": "Martina",
+      "language": "it",
+      "locale": "it-it",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Soft, gentle Italian voice, cheerful and upbeat without turning loud. Suits friendly support calls and booking confirmations.",
+      "filename": "voices/WBWFrHMTL955tQO7.safetensors",
+      "size": 256136,
+      "sha256": "28e80e293c5009b48ca1ebdfa42085a9cd73dbf904683cd5850f6a8349b140df",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/it/it-it/female/2_martina_WBWFrHMTL955tQO7.ogg"
+      }
+    },
+    {
+      "voice_id": "7P5WbpIP4WLo1Py8",
+      "name": "Matteo",
+      "language": "it",
+      "locale": "it-it",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Light, airy Italian male voice, higher than most, confident and helpful. A bright fit for customer support and quick answers.",
+      "filename": "voices/7P5WbpIP4WLo1Py8.safetensors",
+      "size": 256136,
+      "sha256": "a6046ea4d5953c33e34d8fdd02ee914c128b57078e511ff014e02af24b5b9e21",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/it/it-it/male/2_matteo_7P5WbpIP4WLo1Py8.ogg"
+      }
+    },
+    {
+      "voice_id": "DKEh7gWf5QisCWB8",
+      "name": "Haruka",
+      "language": "ja",
+      "locale": "ja-jp",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Cheerful, upbeat Standard Japanese voice with a darker, fuller tone than most. Lively and friendly, suited to customer service and assistants.",
+      "filename": "voices/DKEh7gWf5QisCWB8.safetensors",
+      "size": 256136,
+      "sha256": "7d106cef03774548a452842ad8a593999bd6ab48e2f0a04cb762900d31723efe",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ja/ja-jp/female/3_haruka_DKEh7gWf5QisCWB8.ogg"
+      }
+    },
+    {
+      "voice_id": "oTELpIPLXz0V1T0X",
+      "name": "Haruto",
+      "language": "ja",
+      "locale": "ja-jp",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Warm, friendly Standard Japanese voice, low, clear and smooth. Calm and approachable, suited to customer support calls and conversational assistants.",
+      "filename": "voices/oTELpIPLXz0V1T0X.safetensors",
+      "size": 256136,
+      "sha256": "de4b23da9fa46f71ad2cd07cdf6d10d23b147fb209736f2b7acb38d139ce5600",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ja/ja-jp/male/3_haruto_oTELpIPLXz0V1T0X.ogg"
+      }
+    },
+    {
+      "voice_id": "P9Jm4SxNHyfNo00n",
+      "name": "Kenji",
+      "language": "ja",
+      "locale": "ja-jp",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Light, soft and gentle Standard Japanese voice with a steady, trustworthy manner. Kind and polite, suited to customer service calls and everyday help.",
+      "filename": "voices/P9Jm4SxNHyfNo00n.safetensors",
+      "size": 256136,
+      "sha256": "a0e97d64f9557d972f611252434cacb48699b5352a6e3b490d691c933fa0a690",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ja/ja-jp/male/1_kenji_P9Jm4SxNHyfNo00n.ogg"
+      }
+    },
+    {
+      "voice_id": "NzvUwgIwDOX0yHRH",
+      "name": "Rina",
+      "language": "ja",
+      "locale": "ja-jp",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Bright, welcoming Standard Japanese voice with a dry, direct delivery and a friendly edge. Suited to everyday customer support and quick, clear help.",
+      "filename": "voices/NzvUwgIwDOX0yHRH.safetensors",
+      "size": 256136,
+      "sha256": "7f2cfeac5cced888b5a43c225c33a300056d9cdb6cffc012d8687fa123cdf48e",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ja/ja-jp/female/2_rina_NzvUwgIwDOX0yHRH.ogg"
+      }
+    },
+    {
+      "voice_id": "X4bPnlXBXoWuBrEY",
+      "name": "Takumi",
+      "language": "ja",
+      "locale": "ja-jp",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "High, textured Standard Japanese voice with a slightly rough edge and a steady, trustworthy manner. Suited to support lines and helpful phone agents.",
+      "filename": "voices/X4bPnlXBXoWuBrEY.safetensors",
+      "size": 256136,
+      "sha256": "e941485dc47e9c275b0fef6f82735d0e5861abc093a57484b1b02598ff075ba8",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ja/ja-jp/male/2_takumi_X4bPnlXBXoWuBrEY.ogg"
+      }
+    },
+    {
+      "voice_id": "hbEXKABK1hUi4NQZ",
+      "name": "Yui",
+      "language": "ja",
+      "locale": "ja-jp",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Calm, reassuring Standard Japanese voice, lower than most, with a dry, direct delivery. Composed and clear, suited to support lines.",
+      "filename": "voices/hbEXKABK1hUi4NQZ.safetensors",
+      "size": 256136,
+      "sha256": "a1eb138d593925579ae0d72484f50b376164d9990c912b914f50b04f4f6cf581",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ja/ja-jp/female/1_yui_hbEXKABK1hUi4NQZ.ogg"
+      }
+    },
+    {
+      "voice_id": "HCTEsoihszkrGi2w",
+      "name": "Hyesun",
+      "language": "ko",
+      "locale": "ko-kr",
+      "gender": "female",
+      "age": "Middle-age",
+      "description": "Low and composed, with crisp articulation. The Korean voice for corporate messages, briefings and announcements.",
+      "filename": "voices/HCTEsoihszkrGi2w.safetensors",
+      "size": 256136,
+      "sha256": "ef8f1925605ed803ba4cd587719bed622d1fbd0788e85ef2331e8d24c2baae52",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ko/ko-kr/female/3_hyesun_HCTEsoihszkrGi2w.ogg"
+      }
+    },
+    {
+      "voice_id": "6IV9sp4Tw1mEQxLL",
+      "name": "Hyunwoo",
+      "language": "ko",
+      "locale": "ko-kr",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Mid-high and slightly husky, with a gentle, poised read that lets each line breathe.",
+      "filename": "voices/6IV9sp4Tw1mEQxLL.safetensors",
+      "size": 256136,
+      "sha256": "62f7a751031d73296b89bad57a141d75822346a71df32dc43914415357a0da06",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ko/ko-kr/male/1_hyunwoo_6IV9sp4Tw1mEQxLL.ogg"
+      }
+    },
+    {
+      "voice_id": "aQtjZAz2UFAnBlsT",
+      "name": "Jinwoo",
+      "language": "ko",
+      "locale": "ko-kr",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Measured and attentive, the agent who walks callers through each step without rushing.",
+      "filename": "voices/aQtjZAz2UFAnBlsT.safetensors",
+      "size": 256136,
+      "sha256": "68eb5a34cbc4da73ea71438a5887d79294afca87cd90b62f788764b2989640eb",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ko/ko-kr/male/2_jinwoo_aQtjZAz2UFAnBlsT.ogg"
+      }
+    },
+    {
+      "voice_id": "QXVwBfAKlTCQJyrp",
+      "name": "Kyungmin",
+      "language": "ko",
+      "locale": "ko-kr",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Deep, calm and reassuring. Suited to support lines, account issues and calls that need patience.",
+      "filename": "voices/QXVwBfAKlTCQJyrp.safetensors",
+      "size": 256136,
+      "sha256": "aef6f9c52503a4bef77beac0154ef88ca6829643eecb931e9a92482280826a2f",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ko/ko-kr/male/3_kyungmin_QXVwBfAKlTCQJyrp.ogg"
+      }
+    },
+    {
+      "voice_id": "H0WjBRkRqKpzxPh5",
+      "name": "Mijin",
+      "language": "ko",
+      "locale": "ko-kr",
+      "gender": "female",
+      "age": "Middle-age",
+      "description": "Light and conversational, with a higher tone that keeps listeners company. For podcasts, vlogs and talk shows.",
+      "filename": "voices/H0WjBRkRqKpzxPh5.safetensors",
+      "size": 256136,
+      "sha256": "fae08711fd93687a31d147d067290bbf70441ddee7965890719e52789b86cca7",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ko/ko-kr/female/2_mijin_H0WjBRkRqKpzxPh5.ogg"
+      }
+    },
+    {
+      "voice_id": "m53CDWnTOObw46D8",
+      "name": "Yerin",
+      "language": "ko",
+      "locale": "ko-kr",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Friendly and attentive in a mid-high register, silky and steady throughout. Suits customer service lines, reservation desks and first-contact support.",
+      "filename": "voices/m53CDWnTOObw46D8.safetensors",
+      "size": 256136,
+      "sha256": "121018344214b41e4e63d735a552361840563daa22b21df15f0dbea37b2fb2f5",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/ko/ko-kr/female/1_yerin_m53CDWnTOObw46D8.ogg"
+      }
+    },
+    {
+      "voice_id": "6xtZodQeUOVgDiC9",
+      "name": "Eirik",
+      "language": "no",
+      "locale": "no-no",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Low, dry Norwegian voice with a calm, direct delivery. Clear and steady for support lines, troubleshooting and account help.",
+      "filename": "voices/6xtZodQeUOVgDiC9.safetensors",
+      "size": 256136,
+      "sha256": "58601595757eab7d9e4b15d4e8f0c77ecd6c5f1db23e71d277dc4ae3a369d705",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/no/no-no/male/1_eirik_6xtZodQeUOVgDiC9.ogg"
+      }
+    },
+    {
+      "voice_id": "TpKpxbBelOMORwqI",
+      "name": "Hanne",
+      "language": "no",
+      "locale": "no-no",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Warm, friendly young Norwegian voice, clear and smooth with an easy manner. Pleasant for customer service and conversational support.",
+      "filename": "voices/TpKpxbBelOMORwqI.safetensors",
+      "size": 256136,
+      "sha256": "dbf76013e6346267cad854e81f127fb7f404827835bb6fb4ed08e9bb7230e3a6",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/no/no-no/female/1_hanne_TpKpxbBelOMORwqI.ogg"
+      }
+    },
+    {
+      "voice_id": "43ZbaUGrnA3H4fWf",
+      "name": "Kjetil",
+      "language": "no",
+      "locale": "no-no",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Calm, reassuring Norwegian voice with a rough, textured sound. Grounded and steady for customer service calls and support lines.",
+      "filename": "voices/43ZbaUGrnA3H4fWf.safetensors",
+      "size": 256136,
+      "sha256": "d3633ef69b757006aed087984f7f67d6b533951a74b8607253457ac5631a0da2",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/no/no-no/male/3_kjetil_43ZbaUGrnA3H4fWf.ogg"
+      }
+    },
+    {
+      "voice_id": "SiKWGHafDxoBjXeT",
+      "name": "Marte",
+      "language": "no",
+      "locale": "no-no",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Bright, welcoming young Norwegian voice with a warm, rounded tone. Friendly and inviting for support calls and customer chats.",
+      "filename": "voices/SiKWGHafDxoBjXeT.safetensors",
+      "size": 256136,
+      "sha256": "0ae6323d2efd611a1e04f5ed8635e4c8262fac809402c5e767dc35b62ecf652c",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/no/no-no/female/2_marte_SiKWGHafDxoBjXeT.ogg"
+      }
+    },
+    {
+      "voice_id": "Zmp54cW7BVIYDY3P",
+      "name": "Morten",
+      "language": "no",
+      "locale": "no-no",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Warm, friendly Norwegian voice, clear and smooth with an easy delivery. Approachable for customer support and everyday conversation.",
+      "filename": "voices/Zmp54cW7BVIYDY3P.safetensors",
+      "size": 256136,
+      "sha256": "6251b70a74add25e6259b39d6976696df5665f29428f01c2363f120e01be6fcd",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/no/no-no/male/2_morten_Zmp54cW7BVIYDY3P.ogg"
+      }
+    },
+    {
+      "voice_id": "AdkkAibS2NuBXIoo",
+      "name": "Karolina",
+      "language": "pl",
+      "locale": "pl-pl",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Friendly and attentive, with a silky lower tone and a steady pace that keeps callers at ease. Designed for customer support lines and help desks.",
+      "filename": "voices/AdkkAibS2NuBXIoo.safetensors",
+      "size": 256136,
+      "sha256": "bd8d51c3be84eea18fadde3f7d83ab6253de81c87504177b355bec85e13f2f3d",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/pl/pl-pl/female/1_karolina_AdkkAibS2NuBXIoo.ogg"
+      }
+    },
+    {
+      "voice_id": "0Pak5sD3E4uyVSpb",
+      "name": "Łukasz",
+      "language": "pl",
+      "locale": "pl-pl",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Poised and evocative, made for documentaries, nature films and slow, thoughtful narration.",
+      "filename": "voices/0Pak5sD3E4uyVSpb.safetensors",
+      "size": 256136,
+      "sha256": "05ee2d3e67b08ac442519e5486594adb22b47f2d69d7e52903b436139378ae99",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/pl/pl-pl/male/2_lukasz_0Pak5sD3E4uyVSpb.ogg"
+      }
+    },
+    {
+      "voice_id": "wzz1LszeW9kOSsYy",
+      "name": "Marta",
+      "language": "pl",
+      "locale": "pl-pl",
+      "gender": "female",
+      "age": "Middle-age",
+      "description": "Relaxed and conversational, like a host chatting with a guest. Suits podcasts, talk shows and explainers.",
+      "filename": "voices/wzz1LszeW9kOSsYy.safetensors",
+      "size": 256136,
+      "sha256": "51c84773282b8282f6e8662e1fc43e87d9c4611f205e0a0306eca12e5ce7577b",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/pl/pl-pl/female/2_marta_wzz1LszeW9kOSsYy.ogg"
+      }
+    },
+    {
+      "voice_id": "1JsurIoznDCTSXrT",
+      "name": "Michał",
+      "language": "pl",
+      "locale": "pl-pl",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Low, composed and easy to trust. Brings calm to complaints, billing questions and service calls.",
+      "filename": "voices/1JsurIoznDCTSXrT.safetensors",
+      "size": 256136,
+      "sha256": "e38677041ebdb247506ee894ffe5efe445e0065debe30421954ca1608a8d9937",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/pl/pl-pl/male/3_michal_1JsurIoznDCTSXrT.ogg"
+      }
+    },
+    {
+      "voice_id": "3cGDqxECSIwbbKst",
+      "name": "Natalia",
+      "language": "pl",
+      "locale": "pl-pl",
+      "gender": "female",
+      "age": "Middle-age",
+      "description": "Unhurried and natural, the Polish voice for long-form talk, interviews and episode intros.",
+      "filename": "voices/3cGDqxECSIwbbKst.safetensors",
+      "size": 256136,
+      "sha256": "b6355b62993cdf4ef7ae8edfcafd1c177a94631bfebc2403f7ddb78a2734c4f6",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/pl/pl-pl/female/3_natalia_3cGDqxECSIwbbKst.ogg"
+      }
+    },
+    {
+      "voice_id": "HRhovt10DHZWtLT9",
+      "name": "Paweł",
+      "language": "pl",
+      "locale": "pl-pl",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Patient and reassuring, with a higher tone. Works for customer support, claims and order tracking.",
+      "filename": "voices/HRhovt10DHZWtLT9.safetensors",
+      "size": 256136,
+      "sha256": "c332b6975eb6038ef5e93037f91ef4d8af530a3ac8bda8a1057aafb5b5865da5",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/pl/pl-pl/male/1_pawel_HRhovt10DHZWtLT9.ogg"
+      }
+    },
+    {
+      "voice_id": "h3eV32E3eQhK6fq7",
+      "name": "Fredrik",
+      "language": "sv",
+      "locale": "sv-se",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Lower and steady, with a calm, reassuring manner that makes problems sound solvable.",
+      "filename": "voices/h3eV32E3eQhK6fq7.safetensors",
+      "size": 256136,
+      "sha256": "c4d2b80cf4f6191b22eaf00d127d94ec550c1a2c9b60046cb68c6ecc96c8972d",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/sv/sv-se/male/3_fredrik_h3eV32E3eQhK6fq7.ogg"
+      }
+    },
+    {
+      "voice_id": "Ziz51z9s7PXM52FN",
+      "name": "Gustav",
+      "language": "sv",
+      "locale": "sv-se",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Warm, friendly Swedish male voice, clear, smooth and noticeably higher than most. Suits support calls and assistants.",
+      "filename": "voices/Ziz51z9s7PXM52FN.safetensors",
+      "size": 256136,
+      "sha256": "b0ae29bd07bf0f954014c430af44b1962103cb4b65c212458c636a6a856ae1c1",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/sv/sv-se/male/2_gustav_Ziz51z9s7PXM52FN.ogg"
+      }
+    },
+    {
+      "voice_id": "P8ikEI8UDKhWxyEN",
+      "name": "Lovisa",
+      "language": "sv",
+      "locale": "sv-se",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Warm, friendly Swedish voice, clear and smooth, with an easy manner. Suits customer service calls and conversational assistants.",
+      "filename": "voices/P8ikEI8UDKhWxyEN.safetensors",
+      "size": 256136,
+      "sha256": "3cfef6afcbcf7b5b9c28468dbaab700347550e9761736f0e6490a322c4779aad",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/sv/sv-se/female/1_lovisa_P8ikEI8UDKhWxyEN.ogg"
+      }
+    },
+    {
+      "voice_id": "q7ZenNgV6r3XSqGz",
+      "name": "Maja",
+      "language": "sv",
+      "locale": "sv-se",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Bright, crisp Swedish voice with a calm and reassuring tone. Clear on the phone, suited to support lines, bookings and service calls.",
+      "filename": "voices/q7ZenNgV6r3XSqGz.safetensors",
+      "size": 256136,
+      "sha256": "0f53dd5169015601a96983ea96f9afec78860a3e844c42c7728501beefa7fb29",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/sv/sv-se/female/2_maja_q7ZenNgV6r3XSqGz.ogg"
+      }
+    },
+    {
+      "voice_id": "PiP1wSh70Cudzh8r",
+      "name": "Mattias",
+      "language": "sv",
+      "locale": "sv-se",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "Calm and reassuring in a mid-high register, he keeps an even pace that settles frustrated callers quickly.",
+      "filename": "voices/PiP1wSh70Cudzh8r.safetensors",
+      "size": 256136,
+      "sha256": "2fcabf61d39b6f2374289d35181253539c09d5ed630b9364a32fb6cd68a4cfc0",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/sv/sv-se/male/1_mattias_PiP1wSh70Cudzh8r.ogg"
+      }
+    },
+    {
+      "voice_id": "FYQOG9zCxVD3xpaD",
+      "name": "Saga",
+      "language": "sv",
+      "locale": "sv-se",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "Slightly lower in pitch, attentive and patient, she listens before she answers and never rushes.",
+      "filename": "voices/FYQOG9zCxVD3xpaD.safetensors",
+      "size": 256136,
+      "sha256": "20894d771219870a1609e7367e75f1e8a3c4db738eadbccee295fa65d54fda7e",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/sv/sv-se/female/3_saga_FYQOG9zCxVD3xpaD.ogg"
       }
     }
   ]

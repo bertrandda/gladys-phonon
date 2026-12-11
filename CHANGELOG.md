@@ -10,6 +10,22 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Added
+
+- Ten new languages: Phonon 40m models in Arabic, Dutch, Finnish, Hindi,
+  Italian, Japanese, Korean, Norwegian, Polish and Swedish (Hugging Face
+  account and token, CC BY-NC 4.0), released by Gradium on 10 December 2026.
+  The "Test the voice" action greets in each of them.
+- 58 new voices of the Phonon voice catalog in these languages, in the voice
+  list and on the demo page (160 voices in all). The demo page names every
+  language in its filter.
+
+### Changed
+
+- The speech engine moves from `ptts-openai-server` 0.4.1 to 0.8.4, which reads
+  numbers, dates and symbols in the new languages. Installed models and voices
+  keep working: neither is downloaded again.
+
 ## [1.0.0] - 2026-10-26
 
 ## [0.1.1] - 2026-10-25

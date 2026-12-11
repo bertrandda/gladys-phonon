@@ -30,6 +30,7 @@ test('a single-language model speaks its language whatever the language field', 
   assert.equal(resolved.model, findModel('phonon-40m-de'));
   assert.equal(resolved.lang, 'de');
   assert.equal(resolveModel({ model: 'phonon-31m-en' }).lang, 'en');
+  assert.equal(resolveModel({ model: 'phonon-40m-ja', language: 'fr' }).lang, 'ja');
 });
 
 test('the multilingual model needs one of its languages', () => {

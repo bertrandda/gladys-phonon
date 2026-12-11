@@ -35,10 +35,13 @@ selected by default and nothing is downloaded.
 1. Open the **Configuration** tab of the integration.
 2. Choose the **model**: a 40m model in your language (the best choice), the
    multilingual model (then choose its **language**), or Phonon 31m for English
-   without an account.
+   without an account. The 40m models speak Arabic, Dutch, English, Finnish,
+   French, German, Hindi, Italian, Japanese, Korean, Norwegian, Polish,
+   Portuguese, Spanish and Swedish; the multilingual model speaks French,
+   English, German, Spanish and Portuguese.
 3. For a 40m model, paste your **Hugging Face token**. It is only used for the
    download and never sent to the speech engine.
-4. Choose the **voice**: the model's own voice, or one of the 102 voices of the
+4. Choose the **voice**: the model's own voice, or one of the 160 voices of the
    Phonon catalog. Listen to them first on the
    [voice demo page](https://bertrandda.github.io/gladys-phonon/), which shows
    the exact name to pick in the list. Every voice works with every model, but

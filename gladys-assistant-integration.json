@@ -15,7 +15,7 @@
   "containers": [
     {
       "name": "phonon",
-      "docker_image": "ghcr.io/gradium-ai/ptts-openai-server:0.4.1",
+      "docker_image": "ghcr.io/gradium-ai/ptts-openai-server:0.8.4",
       "start": "manual",
       "volumes": ["/models"],
       "memory_mb": 1024,
@@ -60,8 +60,8 @@
       "type": "select",
       "label": { "en": "Model", "fr": "Modèle" },
       "description": {
-        "en": "Each 40m model speaks one language. The multilingual one speaks all five: pick its language below.",
-        "fr": "Chaque modèle 40m parle une langue. Le multilingue parle les cinq : choisissez sa langue ci-dessous."
+        "en": "Each 40m model speaks one language. The multilingual one speaks French, English, German, Spanish and Portuguese: pick its language below.",
+        "fr": "Chaque modèle 40m parle une langue. Le multilingue parle français, anglais, allemand, espagnol et portugais : choisissez sa langue ci-dessous."
       },
       "required": true,
       "options": [
@@ -98,6 +98,76 @@
           "label": {
             "en": "Phonon 40m · Portuguese (75 MB, Hugging Face account)",
             "fr": "Phonon 40m · Portugais (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-ar",
+          "label": {
+            "en": "Phonon 40m · Arabic (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Arabe (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-nl",
+          "label": {
+            "en": "Phonon 40m · Dutch (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Néerlandais (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-fi",
+          "label": {
+            "en": "Phonon 40m · Finnish (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Finnois (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-hi",
+          "label": {
+            "en": "Phonon 40m · Hindi (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Hindi (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-it",
+          "label": {
+            "en": "Phonon 40m · Italian (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Italien (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-ja",
+          "label": {
+            "en": "Phonon 40m · Japanese (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Japonais (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-ko",
+          "label": {
+            "en": "Phonon 40m · Korean (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Coréen (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-no",
+          "label": {
+            "en": "Phonon 40m · Norwegian (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Norvégien (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-pl",
+          "label": {
+            "en": "Phonon 40m · Polish (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Polonais (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-sv",
+          "label": {
+            "en": "Phonon 40m · Swedish (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Suédois (75 Mo, compte Hugging Face)"
           }
         },
         {
@@ -886,6 +956,412 @@
           "label": {
             "en": "Portuguese (Brazil) · Vitor — male, middle-aged",
             "fr": "Portugais (Brésil) · Vitor — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "tXOcU3EZ6Iigoooy",
+          "label": {
+            "en": "Arabic · Ammar — male, middle-aged",
+            "fr": "Arabe · Ammar — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "RX79B6PN2qWr6sGA",
+          "label": {
+            "en": "Arabic · Asma — female, young adult",
+            "fr": "Arabe · Asma — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "mEJ34ERFCMzvH7hM",
+          "label": {
+            "en": "Arabic · Bilal — male, middle-aged",
+            "fr": "Arabe · Bilal — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "wqZDmYnNtlsuBaDn",
+          "label": {
+            "en": "Arabic · Suhaib — male, middle-aged",
+            "fr": "Arabe · Suhaib — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "ZNlfF1JSkEzvVvzA",
+          "label": {
+            "en": "Arabic · Tala — female, young adult",
+            "fr": "Arabe · Tala — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "PUoFLcuDs7uLLVcB",
+          "label": {
+            "en": "Arabic · Zainab — female, young adult",
+            "fr": "Arabe · Zainab — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "lrAO0rYsFwoBIdpH",
+          "label": {
+            "en": "Dutch (Netherlands) · Annemiek — female, middle-aged",
+            "fr": "Néerlandais (Pays-Bas) · Annemiek — femme, d'âge mûr"
+          }
+        },
+        {
+          "value": "xHb5UQPRvbzBPuhX",
+          "label": {
+            "en": "Dutch (Netherlands) · Eva — female, young adult",
+            "fr": "Néerlandais (Pays-Bas) · Eva — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "TMGTBijOEMQhDd6x",
+          "label": {
+            "en": "Dutch (Netherlands) · Ingrid — female, middle-aged",
+            "fr": "Néerlandais (Pays-Bas) · Ingrid — femme, d'âge mûr"
+          }
+        },
+        {
+          "value": "bdMubAaVnuVJ9YoF",
+          "label": {
+            "en": "Dutch (Netherlands) · Maarten — male, middle-aged",
+            "fr": "Néerlandais (Pays-Bas) · Maarten — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "7PHhi7FbtTtc6KqE",
+          "label": {
+            "en": "Dutch (Netherlands) · Rutger — male, middle-aged",
+            "fr": "Néerlandais (Pays-Bas) · Rutger — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "VsPYagmioRP34WvJ",
+          "label": {
+            "en": "Dutch (Netherlands) · Thijs — male, middle-aged",
+            "fr": "Néerlandais (Pays-Bas) · Thijs — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "GaFJ6DaiBtM9Q0ur",
+          "label": {
+            "en": "Finnish (Finland) · Aino — female, young adult",
+            "fr": "Finnois (Finlande) · Aino — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "gfk9VOQEKFfIIUez",
+          "label": {
+            "en": "Finnish (Finland) · Emmi — female, young adult",
+            "fr": "Finnois (Finlande) · Emmi — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "CcbGTEi5TjGqfxy8",
+          "label": {
+            "en": "Finnish (Finland) · Juha — male, middle-aged",
+            "fr": "Finnois (Finlande) · Juha — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "FNNORZdLMmuYp91E",
+          "label": {
+            "en": "Finnish (Finland) · Petri — male, middle-aged",
+            "fr": "Finnois (Finlande) · Petri — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "NdveHDEwQSnuPmlA",
+          "label": {
+            "en": "Finnish (Finland) · Sami — male, middle-aged",
+            "fr": "Finnois (Finlande) · Sami — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "jVVCNYgum8HHwQ3e",
+          "label": {
+            "en": "Hindi (India) · Aditya — male, middle-aged",
+            "fr": "Hindi (Inde) · Aditya — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "SQgpIzX5a9SGAWKG",
+          "label": {
+            "en": "Hindi (India) · Neha — female, young adult",
+            "fr": "Hindi (Inde) · Neha — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "jFWJL3QSYTW93PXP",
+          "label": {
+            "en": "Hindi (India) · Priya — female, young adult",
+            "fr": "Hindi (Inde) · Priya — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "PvPzJDkSRwW4LuQK",
+          "label": {
+            "en": "Hindi (India) · Rahul — male, middle-aged",
+            "fr": "Hindi (Inde) · Rahul — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "kZLaGesrIKfpKwyV",
+          "label": {
+            "en": "Hindi (India) · Shreya — female, young adult",
+            "fr": "Hindi (Inde) · Shreya — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "Rvx7upiOiOQ1q1mC",
+          "label": {
+            "en": "Hindi (India) · Siddharth — male, middle-aged",
+            "fr": "Hindi (Inde) · Siddharth — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "G6wDuPnpBxf1NQIz",
+          "label": {
+            "en": "Italian (Italy) · Corrado — male, middle-aged",
+            "fr": "Italien (Italie) · Corrado — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "1QupXFbRKqU8ni74",
+          "label": {
+            "en": "Italian (Italy) · Francesca — female, young adult",
+            "fr": "Italien (Italie) · Francesca — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "63hMklyfBFgOe0Im",
+          "label": {
+            "en": "Italian (Italy) · Giulia — female, young adult",
+            "fr": "Italien (Italie) · Giulia — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "BxI28qurKTzagdm8",
+          "label": {
+            "en": "Italian (Italy) · Luca — male, middle-aged",
+            "fr": "Italien (Italie) · Luca — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "WBWFrHMTL955tQO7",
+          "label": {
+            "en": "Italian (Italy) · Martina — female, young adult",
+            "fr": "Italien (Italie) · Martina — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "7P5WbpIP4WLo1Py8",
+          "label": {
+            "en": "Italian (Italy) · Matteo — male, middle-aged",
+            "fr": "Italien (Italie) · Matteo — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "DKEh7gWf5QisCWB8",
+          "label": {
+            "en": "Japanese (Japan) · Haruka — female, young adult",
+            "fr": "Japonais (Japon) · Haruka — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "oTELpIPLXz0V1T0X",
+          "label": {
+            "en": "Japanese (Japan) · Haruto — male, middle-aged",
+            "fr": "Japonais (Japon) · Haruto — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "P9Jm4SxNHyfNo00n",
+          "label": {
+            "en": "Japanese (Japan) · Kenji — male, middle-aged",
+            "fr": "Japonais (Japon) · Kenji — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "NzvUwgIwDOX0yHRH",
+          "label": {
+            "en": "Japanese (Japan) · Rina — female, young adult",
+            "fr": "Japonais (Japon) · Rina — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "X4bPnlXBXoWuBrEY",
+          "label": {
+            "en": "Japanese (Japan) · Takumi — male, middle-aged",
+            "fr": "Japonais (Japon) · Takumi — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "hbEXKABK1hUi4NQZ",
+          "label": {
+            "en": "Japanese (Japan) · Yui — female, young adult",
+            "fr": "Japonais (Japon) · Yui — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "HCTEsoihszkrGi2w",
+          "label": {
+            "en": "Korean (South Korea) · Hyesun — female, middle-aged",
+            "fr": "Coréen (Corée du Sud) · Hyesun — femme, d'âge mûr"
+          }
+        },
+        {
+          "value": "6IV9sp4Tw1mEQxLL",
+          "label": {
+            "en": "Korean (South Korea) · Hyunwoo — male, middle-aged",
+            "fr": "Coréen (Corée du Sud) · Hyunwoo — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "aQtjZAz2UFAnBlsT",
+          "label": {
+            "en": "Korean (South Korea) · Jinwoo — male, middle-aged",
+            "fr": "Coréen (Corée du Sud) · Jinwoo — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "QXVwBfAKlTCQJyrp",
+          "label": {
+            "en": "Korean (South Korea) · Kyungmin — male, middle-aged",
+            "fr": "Coréen (Corée du Sud) · Kyungmin — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "H0WjBRkRqKpzxPh5",
+          "label": {
+            "en": "Korean (South Korea) · Mijin — female, middle-aged",
+            "fr": "Coréen (Corée du Sud) · Mijin — femme, d'âge mûr"
+          }
+        },
+        {
+          "value": "m53CDWnTOObw46D8",
+          "label": {
+            "en": "Korean (South Korea) · Yerin — female, young adult",
+            "fr": "Coréen (Corée du Sud) · Yerin — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "6xtZodQeUOVgDiC9",
+          "label": {
+            "en": "Norwegian (Norway) · Eirik — male, middle-aged",
+            "fr": "Norvégien (Norvège) · Eirik — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "TpKpxbBelOMORwqI",
+          "label": {
+            "en": "Norwegian (Norway) · Hanne — female, young adult",
+            "fr": "Norvégien (Norvège) · Hanne — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "43ZbaUGrnA3H4fWf",
+          "label": {
+            "en": "Norwegian (Norway) · Kjetil — male, middle-aged",
+            "fr": "Norvégien (Norvège) · Kjetil — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "SiKWGHafDxoBjXeT",
+          "label": {
+            "en": "Norwegian (Norway) · Marte — female, young adult",
+            "fr": "Norvégien (Norvège) · Marte — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "Zmp54cW7BVIYDY3P",
+          "label": {
+            "en": "Norwegian (Norway) · Morten — male, middle-aged",
+            "fr": "Norvégien (Norvège) · Morten — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "AdkkAibS2NuBXIoo",
+          "label": {
+            "en": "Polish (Poland) · Karolina — female, young adult",
+            "fr": "Polonais (Pologne) · Karolina — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "0Pak5sD3E4uyVSpb",
+          "label": {
+            "en": "Polish (Poland) · Łukasz — male, middle-aged",
+            "fr": "Polonais (Pologne) · Łukasz — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "wzz1LszeW9kOSsYy",
+          "label": {
+            "en": "Polish (Poland) · Marta — female, middle-aged",
+            "fr": "Polonais (Pologne) · Marta — femme, d'âge mûr"
+          }
+        },
+        {
+          "value": "1JsurIoznDCTSXrT",
+          "label": {
+            "en": "Polish (Poland) · Michał — male, middle-aged",
+            "fr": "Polonais (Pologne) · Michał — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "3cGDqxECSIwbbKst",
+          "label": {
+            "en": "Polish (Poland) · Natalia — female, middle-aged",
+            "fr": "Polonais (Pologne) · Natalia — femme, d'âge mûr"
+          }
+        },
+        {
+          "value": "HRhovt10DHZWtLT9",
+          "label": {
+            "en": "Polish (Poland) · Paweł — male, middle-aged",
+            "fr": "Polonais (Pologne) · Paweł — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "h3eV32E3eQhK6fq7",
+          "label": {
+            "en": "Swedish (Sweden) · Fredrik — male, middle-aged",
+            "fr": "Suédois (Suède) · Fredrik — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "Ziz51z9s7PXM52FN",
+          "label": {
+            "en": "Swedish (Sweden) · Gustav — male, middle-aged",
+            "fr": "Suédois (Suède) · Gustav — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "P8ikEI8UDKhWxyEN",
+          "label": {
+            "en": "Swedish (Sweden) · Lovisa — female, young adult",
+            "fr": "Suédois (Suède) · Lovisa — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "q7ZenNgV6r3XSqGz",
+          "label": {
+            "en": "Swedish (Sweden) · Maja — female, young adult",
+            "fr": "Suédois (Suède) · Maja — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "PiP1wSh70Cudzh8r",
+          "label": {
+            "en": "Swedish (Sweden) · Mattias — male, middle-aged",
+            "fr": "Suédois (Suède) · Mattias — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "FYQOG9zCxVD3xpaD",
+          "label": {
+            "en": "Swedish (Sweden) · Saga — female, young adult",
+            "fr": "Suédois (Suède) · Saga — femme, jeune adulte"
           }
         },
         {
