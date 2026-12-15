@@ -14,7 +14,7 @@ needed.
   local network.
 - About **1 GB of memory** and **150 MB of disk** free for the speech engine.
   A Raspberry Pi 4 or 5 is fine.
-- For the **Phonon 40m** models (every language): a free
+- For **every model but Phonon 31m**: a free
   [Hugging Face](https://huggingface.co) account.
   1. Open the model page, for instance
      [gradium/phonon-40m-fr](https://huggingface.co/gradium/phonon-40m-fr), and
@@ -24,7 +24,7 @@ needed.
 
   The **Phonon 31m** model (English only) needs no account.
 
-The Phonon 40m models are licensed **CC BY-NC 4.0** (non-commercial use);
+Every model but Phonon 31m is licensed **CC BY-NC 4.0** (non-commercial use);
 Phonon 31m and the catalog voices are licensed Apache 2.0.
 
 ## Configuration
@@ -38,16 +38,19 @@ selected by default and nothing is downloaded.
    without an account. The 40m models speak Arabic, Dutch, English, Finnish,
    French, German, Hindi, Italian, Japanese, Korean, Norwegian, Polish,
    Portuguese, Spanish and Swedish; the multilingual model speaks French,
-   English, German, Spanish and Portuguese.
-3. For a 40m model, paste your **Hugging Face token**. It is only used for the
-   download and never sent to the speech engine.
-4. Choose the **voice**: the model's own voice, or one of the 160 voices of the
+   English, German, Spanish and Portuguese. For English on a modest machine,
+   Phonon 13.3m (22 MB), 6.8m (15 MB) and 4.5m (12 MB) are smaller and faster.
+3. For every model but Phonon 31m, paste your **Hugging Face token**. It is
+   only used for the download and never sent to the speech engine.
+4. Choose the **voice**: the model's own voice, or one of the 165 voices of the
    Phonon catalog. Listen to them first on the
    [voice demo page](https://bertrandda.github.io/gladys-phonon/), which shows
    the exact name to pick in the list. Every voice works with every model, but
-   sounds best in its own language.
+   sounds best in its own language, except with Phonon 4.5m, which only speaks
+   its 9 voices of its own: Tilly (its default voice), Reuben, Sterling,
+   Russell, Toby, Harper, Marlowe, Brooklyn and Freya.
 5. Save. The status at the top of the screen follows the download (about
-   75 MB), then the engine startup, until **Ready**.
+   75 MB for a 40m model), then the engine startup, until **Ready**.
 6. Make Phonon TTS the voice of Gladys: **Integrations › Artificial
    Intelligence › Voice**, choose **Phonon TTS**.
 
@@ -95,6 +98,9 @@ there. The voice is downloaded once.
   very long text is cut and only its beginning is spoken.
 - One language per model (the model's, or the one chosen for the multilingual
   model): a text in another language is read with the model's accent.
+- **Phonon 4.5m** only speaks its 9 voices of its own: with any other voice
+  (another catalog voice, a custom voice), it speaks with Tilly, and the
+  status says so.
 
 ## Troubleshooting
 

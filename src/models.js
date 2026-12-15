@@ -1,10 +1,14 @@
 // -----------------------------------------------------------------------------
 // The Phonon checkpoints the integration offers (Hugging Face repos of Gradium).
 //
-// The 40m models are gated: their files download only with the token of an
-// account that accepted their terms (approval is automatic). The 31m English
-// model is public. A model keeps its id forever: it is the value stored in the
-// `model` field of the configuration (see the manifest).
+// Every model but the 31m English one is gated: its files download only with
+// the token of an account that accepted its terms (approval is automatic). A
+// model keeps its id forever: it is the value stored in the `model` field of
+// the configuration (see the manifest), so it is the repo name, even where
+// Gradium announces a rounder one (`phonon-13m-en` redirects to 13.3m).
+//
+// Phonon 4.5m speaks only the voices built into its weights: its config.json
+// lists them (src/hub.js `builtInVoices`), so nothing here says it.
 // -----------------------------------------------------------------------------
 
 // The languages of the multilingual model: the single-language 40m models
@@ -149,6 +153,30 @@ export const MODELS = [
     languages: ['en'],
     license: 'Apache 2.0',
     gated: false,
+  },
+  {
+    id: 'phonon-13.3m-en',
+    repo: 'gradium/phonon-13.3m-en',
+    label: 'Phonon 13.3m · English',
+    languages: ['en'],
+    license: NC,
+    gated: true,
+  },
+  {
+    id: 'phonon-6.8m-en',
+    repo: 'gradium/phonon-6.8m-en',
+    label: 'Phonon 6.8m · English',
+    languages: ['en'],
+    license: NC,
+    gated: true,
+  },
+  {
+    id: 'phonon-4.5m-en-9voices',
+    repo: 'gradium/phonon-4.5m-en-9voices',
+    label: 'Phonon 4.5m · English',
+    languages: ['en'],
+    license: NC,
+    gated: true,
   },
 ];
 

@@ -4,7 +4,7 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { LocalizedError } from '../src/errors.js';
-import { checkpointFiles, Hub, readConditioners } from '../src/hub.js';
+import { builtInVoices, checkpointFiles, Hub, readCheckpointConfig } from '../src/hub.js';
 import { startFakeHub } from './helpers/fakeServers.js';
 
 const CONFIG = Buffer.from(
@@ -113,10 +113,44 @@ test('ensureFile downloads once, reports progress and checks the content', async
   assert.equal(await hub.ensureFile(info, 'model.q8.gguf'), path);
   assert.equal(fake.requests.length, before, 'no second download');
 
-  assert.equal(
-    await readConditioners(await hub.ensureFile(info, 'config.json')).then((c) => c.length),
-    2,
+  assert.deepEqual(await readCheckpointConfig(await hub.ensureFile(info, 'config.json')), {
+    conditioners: ['num_speakers', 'duration_delta'],
+    builtInVoices: [],
+  });
+});
+
+test('builtInVoices finds the voices of a checkpoint that takes no voice file', () => {
+  const table = (prepend, defaultValue = '') => ({
+    fuser: { sum: ['voice_name'], ...(prepend ? { prepend } : {}) },
+    conditioners: [
+      {
+        type: 'lut',
+        name: 'voice_name',
+        lut: { possible_values: ['a.enc@1', 'b.enc@1', 'c.enc@1'], default_value: defaultValue },
+      },
+    ],
+  });
+  // Phonon 4.5m: a voice table and no voice prompt; its default comes first.
+  assert.deepEqual(builtInVoices(table(['transcript_in_segment'])), [
+    'a.enc@1',
+    'b.enc@1',
+    'c.enc@1',
+  ]);
+  assert.deepEqual(builtInVoices(table(['transcript_in_segment'], 'c.enc@1')), [
+    'c.enc@1',
+    'a.enc@1',
+    'b.enc@1',
+  ]);
+  // A checkpoint that takes a voice prompt (or does not say) takes voice files.
+  assert.deepEqual(builtInVoices(table(['transcript_in_segment', 'speaker_wavs'])), []);
+  assert.deepEqual(builtInVoices(table(null)), []);
+  assert.deepEqual(builtInVoices({ conditioners: [{ name: 'duration_delta' }] }), []);
+  // Voices the config lists win; only those with conditions are built in.
+  assert.deepEqual(
+    builtInVoices({ voices: [{ name: 'Tilly', conditions: { voice_name: 'a.enc@1' } }] }),
+    ['Tilly'],
   );
+  assert.deepEqual(builtInVoices({ voices: [{ name: 'v', prefix: 'voices.0' }] }), []);
 });
 
 test('ensureFile refuses a file whose checksum does not match, and leaves nothing behind', async () => {

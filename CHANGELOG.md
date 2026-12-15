@@ -17,14 +17,21 @@ the notes of the version's GitHub Release.
   account and token, CC BY-NC 4.0), released by Gradium on 10 December 2026.
   The "Test the voice" action greets in each of them.
 - 58 new voices of the Phonon voice catalog in these languages, in the voice
-  list and on the demo page (160 voices in all). The demo page names every
-  language in its filter.
+  list and on the demo page. The demo page names every language in its filter.
+- Three small English models, released by Gradium on 15 December 2026 (Hugging
+  Face account and token, CC BY-NC 4.0): Phonon 13.3m (22 MB), 6.8m (15 MB)
+  and 4.5m (12 MB), faster on a modest machine. Phonon 4.5m only speaks its 9
+  built-in voices: with any other voice, it speaks with its default one (Tilly)
+  and the status says so.
+- 5 new English voices of the catalog (Tilly, Reuben, Marlowe, Brooklyn and
+  Sterling): 165 voices in all.
 
 ### Changed
 
-- The speech engine moves from `ptts-openai-server` 0.4.1 to 0.8.4, which reads
-  numbers, dates and symbols in the new languages. Installed models and voices
-  keep working: neither is downloaded again.
+- The speech engine moves from `ptts-openai-server` 0.4.1 to 0.9.0, which reads
+  numbers, dates and symbols in the new languages and speaks the built-in
+  voices of Phonon 4.5m. Installed models and voices keep working: neither is
+  downloaded again.
 
 ## [1.0.0] - 2026-10-26
 

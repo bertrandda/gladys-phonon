@@ -6,6 +6,10 @@
 // is kept there: a catalog voice (downloaded from gradium/phonon-voices at the
 // commit pinned in voices.catalog.json) or a custom one (Gradium Studio). The
 // model's own voice needs no file: the request then names no voice.
+//
+// A checkpoint with built-in voices (Phonon 4.5m) takes no voice file: a
+// catalog voice built into it is requested by its built-in name, and any other
+// voice falls back to the model's own (`fallback`, reported in the status).
 // -----------------------------------------------------------------------------
 
 import { createHash } from 'node:crypto';
@@ -17,14 +21,34 @@ import { VOICE_CUSTOM, VOICE_DEFAULT } from './voiceLabels.js';
 const EXTENSION = '.safetensors';
 
 /**
+ * The built-in voice (one of `builtIn`) that is a catalog voice: the one named
+ * after its voice_id and a dot, as ptts matches them (`voice_catalog::built_in`).
+ * @param {string} voiceId - Catalog voice id.
+ * @param {string[]} builtIn - Built-in voice names of the checkpoint.
+ * @returns {string|undefined}
+ */
+export function builtInName(voiceId, builtIn) {
+  return builtIn.find((name) => name.startsWith(`${voiceId}.`));
+}
+
+/**
  * The voice a configuration selects, before any download.
  * @param {object} config - Normalized config.
  * @param {{ voices: Array }} catalog - src/voices.catalog.json.
- * @returns {{ kind: 'default' } | { kind: 'catalog', name: string, voice: object } | { kind: 'url', name: string, url: string } | { kind: 'gradium', name: string, id: string }}
+ * @param {string[]} [builtIn] - Built-in voices of the checkpoint (src/hub.js
+ *   `builtInVoices`): when there are any, it takes no voice file.
+ * @returns {{ kind: 'default', fallback?: true } | { kind: 'builtin', name: string, voice: object } | { kind: 'catalog', name: string, voice: object } | { kind: 'url', name: string, url: string } | { kind: 'gradium', name: string, id: string }}
  */
-export function selectVoice(config, catalog) {
+export function selectVoice(config, catalog, builtIn = []) {
   if (!config.voice || config.voice === VOICE_DEFAULT) {
     return { kind: 'default' };
+  }
+  if (builtIn.length > 0) {
+    // Nothing to download: a voice file would be refused ("this checkpoint has
+    // baked-in voices and supports no other voice").
+    const voice = catalog.voices.find((v) => v.voice_id === config.voice);
+    const name = voice && builtInName(voice.voice_id, builtIn);
+    return name ? { kind: 'builtin', name, voice } : { kind: 'default', fallback: true };
   }
   if (config.voice === VOICE_CUSTOM) {
     const custom = config.custom_voice;
@@ -90,14 +114,17 @@ export class VoiceStore {
    * Put the selected voice (and only it) in the voice folder, downloading it
    * if needed. On failure the folder is left as it was.
    * @param {object} config - Normalized config.
-   * @param {{ signal?: AbortSignal }} [options]
-   * @returns {Promise<{ name: string|null, label: string }>} `name`: the voice
-   *   to request (`null` for the model's own voice); `label`: for the status.
+   * @param {{ signal?: AbortSignal, builtInVoices?: string[] }} [options]
+   *   builtInVoices: those of the checkpoint (it then takes no voice file).
+   * @returns {Promise<{ name: string|null, label: string, fallback?: true }>}
+   *   `name`: the voice to request (`null` for the model's own voice);
+   *   `label`: for the status; `fallback`: the selected voice is not one the
+   *   checkpoint speaks, its own voice speaks instead.
    */
-  async prepare(config, { signal } = {}) {
-    const selection = selectVoice(config, this.catalog);
+  async prepare(config, { signal, builtInVoices = [] } = {}) {
+    const selection = selectVoice(config, this.catalog, builtInVoices);
     await mkdir(this.dir, { recursive: true });
-    if (selection.kind !== 'default') {
+    if (selection.kind !== 'default' && selection.kind !== 'builtin') {
       const target = join(this.dir, `${selection.name}${EXTENSION}`);
       const exists = await stat(target).then(
         (s) => s.isFile() && s.size > 0,
@@ -107,20 +134,26 @@ export class VoiceStore {
         await this.download(selection, target, { signal, apiKey: config.gradium_api_key });
       }
     }
-    const keep = selection.kind === 'default' ? null : `${selection.name}${EXTENSION}`;
+    const keep =
+      selection.kind === 'default' || selection.kind === 'builtin'
+        ? null
+        : `${selection.name}${EXTENSION}`;
     for (const file of await this.files()) {
       if (file !== keep) {
         await rm(join(this.dir, file), { force: true });
       }
     }
+    if (selection.kind === 'default') {
+      return selection.fallback
+        ? { name: null, label: 'default', fallback: true }
+        : { name: null, label: 'default' };
+    }
     return {
-      name: selection.kind === 'default' ? null : selection.name,
+      name: selection.name,
       label:
-        selection.kind === 'catalog'
+        selection.kind === 'catalog' || selection.kind === 'builtin'
           ? selection.voice.name
-          : selection.kind === 'default'
-            ? 'default'
-            : config.custom_voice,
+          : config.custom_voice,
     };
   }
 

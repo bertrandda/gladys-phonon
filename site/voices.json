@@ -1,7 +1,7 @@
 {
   "repo": "gradium/phonon-voices",
-  "sha": "bedb08b99d9e5470eb17fc0005b0049c7e54f748",
-  "base_url": "https://huggingface.co/gradium/phonon-voices/resolve/bedb08b99d9e5470eb17fc0005b0049c7e54f748/",
+  "sha": "48cc4f312168a83651a71485b58640f09ad4bc36",
+  "base_url": "https://huggingface.co/gradium/phonon-voices/resolve/48cc4f312168a83651a71485b58640f09ad4bc36/",
   "languages": {
     "fr": { "en": "French", "fr": "Français" },
     "en": { "en": "English", "fr": "Anglais" },
@@ -907,6 +907,31 @@
       }
     },
     {
+      "voice_id": "CF0NgaMwHMMrHZn0",
+      "name": "Reuben",
+      "language": "en",
+      "locale": "en-gb",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "A confident, upbeat British English adult voice with infectious energy. Perfect for proactive assistants and motivating customer success calls.",
+      "filename": "voices/CF0NgaMwHMMrHZn0.safetensors",
+      "size": 256136,
+      "sha256": "dc537478eaadc1a5257fcda2e3501ab81e14c111a5d95a5838f350db2afd0f1a",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/en/en-gb/male/7_reuben_CF0NgaMwHMMrHZn0.ogg"
+      },
+      "label": {
+        "en": "English (UK) · Reuben — male, middle-aged",
+        "fr": "Anglais (Royaume-Uni) · Reuben — homme, d'âge mûr"
+      },
+      "tags": {
+        "en": ["English (UK)", "male", "middle-aged"],
+        "fr": ["Anglais (Royaume-Uni)", "homme", "d'âge mûr"]
+      }
+    },
+    {
       "voice_id": "JOW0vchyswkQUMDS",
       "name": "Spencer",
       "language": "en",
@@ -957,6 +982,31 @@
       }
     },
     {
+      "voice_id": "4rdlkbxRv4m3UQTW",
+      "name": "Tilly",
+      "language": "en",
+      "locale": "en-gb",
+      "gender": "female",
+      "age": "Middle-age",
+      "description": "A bright, welcoming British English adult voice with the warmth of a great receptionist. Perfect for greeting customers and friendly front-line support.",
+      "filename": "voices/4rdlkbxRv4m3UQTW.safetensors",
+      "size": 256136,
+      "sha256": "1825368996affd46d115dc77a8e3b0b07dbc375e86109f8e3db44897d842c079",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/en/en-gb/female/8_tilly_4rdlkbxRv4m3UQTW.ogg"
+      },
+      "label": {
+        "en": "English (UK) · Tilly — female, middle-aged",
+        "fr": "Anglais (Royaume-Uni) · Tilly — femme, d'âge mûr"
+      },
+      "tags": {
+        "en": ["English (UK)", "female", "middle-aged"],
+        "fr": ["Anglais (Royaume-Uni)", "femme", "d'âge mûr"]
+      }
+    },
+    {
       "voice_id": "dME3IWyZBvmh1n1q",
       "name": "Toby",
       "language": "en",
@@ -979,6 +1029,31 @@
       "tags": {
         "en": ["English (UK)", "male", "adult"],
         "fr": ["Anglais (Royaume-Uni)", "homme", "adulte"]
+      }
+    },
+    {
+      "voice_id": "D6COLz20Hw7uh3UK",
+      "name": "Brooklyn",
+      "language": "en",
+      "locale": "en-us",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "A warm, effusive young American voice with girly charm and contagious laughter, greeting customers and making everyone feel at home.",
+      "filename": "voices/D6COLz20Hw7uh3UK.safetensors",
+      "size": 256136,
+      "sha256": "b7bf782fc1bc8b4f6200becee34d2b40f97a11bdcea0d0385e0880a3d70fda8f",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/en/en-us/female/8_brooklyn_D6COLz20Hw7uh3UK.ogg"
+      },
+      "label": {
+        "en": "English (US) · Brooklyn — female, young adult",
+        "fr": "Anglais (États-Unis) · Brooklyn — femme, jeune adulte"
+      },
+      "tags": {
+        "en": ["English (US)", "female", "young adult"],
+        "fr": ["Anglais (États-Unis)", "femme", "jeune adulte"]
       }
     },
     {
@@ -1132,6 +1207,31 @@
       }
     },
     {
+      "voice_id": "Bla6SbVMczYnOhfK",
+      "name": "Marlowe",
+      "language": "en",
+      "locale": "en-us",
+      "gender": "female",
+      "age": "Young Adult",
+      "description": "A bubbly, warm young American voice full of girly charm and a laugh under every word, ideal for friendly support and assistant chats.",
+      "filename": "voices/Bla6SbVMczYnOhfK.safetensors",
+      "size": 256136,
+      "sha256": "f739e8c4c76ee7f92e7c94a82002748c8cd22e99582ac49f7b9b94cd63786e18",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/en/en-us/female/7_marlowe_Bla6SbVMczYnOhfK.ogg"
+      },
+      "label": {
+        "en": "English (US) · Marlowe — female, young adult",
+        "fr": "Anglais (États-Unis) · Marlowe — femme, jeune adulte"
+      },
+      "tags": {
+        "en": ["English (US)", "female", "young adult"],
+        "fr": ["Anglais (États-Unis)", "femme", "jeune adulte"]
+      }
+    },
+    {
       "voice_id": "40QrMVgAxFiUnP9f",
       "name": "Micah",
       "language": "en",
@@ -1229,6 +1329,31 @@
       "tags": {
         "en": ["English (US)", "male", "adult"],
         "fr": ["Anglais (États-Unis)", "homme", "adulte"]
+      }
+    },
+    {
+      "voice_id": "6MFfc37kq0sBjBjy",
+      "name": "Sterling",
+      "language": "en",
+      "locale": "en-us",
+      "gender": "male",
+      "age": "Middle-age",
+      "description": "A warm energetic American adult voice with theatrical flair that makes every sentence feel like the start of something big.",
+      "filename": "voices/6MFfc37kq0sBjBjy.safetensors",
+      "size": 256136,
+      "sha256": "0447c106505097813fd0101518973934e288341b187adbfb2d0bf9b4c9a0c02e",
+      "samples": {
+        "40m": null,
+        "31m": null,
+        "default": "samples/en/en-us/male/7_sterling_6MFfc37kq0sBjBjy.ogg"
+      },
+      "label": {
+        "en": "English (US) · Sterling — male, middle-aged",
+        "fr": "Anglais (États-Unis) · Sterling — homme, d'âge mûr"
+      },
+      "tags": {
+        "en": ["English (US)", "male", "middle-aged"],
+        "fr": ["Anglais (États-Unis)", "homme", "d'âge mûr"]
       }
     },
     {

@@ -15,7 +15,7 @@
   "containers": [
     {
       "name": "phonon",
-      "docker_image": "ghcr.io/gradium-ai/ptts-openai-server:0.8.4",
+      "docker_image": "ghcr.io/gradium-ai/ptts-openai-server:0.9.0",
       "start": "manual",
       "volumes": ["/models"],
       "memory_mb": 1024,
@@ -34,8 +34,8 @@
       "type": "section",
       "label": { "en": "Phonon model", "fr": "Modèle Phonon" },
       "description": {
-        "en": "Nothing is downloaded and Gladys cannot speak until you choose a model and save. The 40m models need a free Hugging Face account: open the model page, accept its terms (approval is instant), then create a read token. They are licensed CC BY-NC 4.0 (non-commercial use). Phonon 31m (English) is Apache 2.0 and needs no account. Once downloaded, everything runs offline.",
-        "fr": "Rien n'est téléchargé et Gladys ne peut pas parler tant que vous n'avez pas choisi un modèle et enregistré. Les modèles 40m demandent un compte Hugging Face gratuit : ouvrez la page du modèle, acceptez ses conditions (validation immédiate), puis créez un token en lecture. Ils sont sous licence CC BY-NC 4.0 (usage non commercial). Phonon 31m (anglais) est sous licence Apache 2.0 et ne demande pas de compte. Une fois téléchargé, tout fonctionne hors ligne."
+        "en": "Nothing is downloaded and Gladys cannot speak until you choose a model and save. Every model but Phonon 31m needs a free Hugging Face account: open the model page, accept its terms (approval is instant), then create a read token. They are licensed CC BY-NC 4.0 (non-commercial use). Phonon 31m (English) is Apache 2.0 and needs no account. Once downloaded, everything runs offline.",
+        "fr": "Rien n'est téléchargé et Gladys ne peut pas parler tant que vous n'avez pas choisi un modèle et enregistré. Tous les modèles sauf Phonon 31m demandent un compte Hugging Face gratuit : ouvrez la page du modèle, acceptez ses conditions (validation immédiate), puis créez un token en lecture. Ils sont sous licence CC BY-NC 4.0 (usage non commercial). Phonon 31m (anglais) est sous licence Apache 2.0 et ne demande pas de compte. Une fois téléchargé, tout fonctionne hors ligne."
       },
       "links": [
         {
@@ -60,8 +60,8 @@
       "type": "select",
       "label": { "en": "Model", "fr": "Modèle" },
       "description": {
-        "en": "Each 40m model speaks one language. The multilingual one speaks French, English, German, Spanish and Portuguese: pick its language below.",
-        "fr": "Chaque modèle 40m parle une langue. Le multilingue parle français, anglais, allemand, espagnol et portugais : choisissez sa langue ci-dessous."
+        "en": "Each 40m model speaks one language. The multilingual one speaks French, English, German, Spanish and Portuguese: pick its language below. Phonon 13.3m, 6.8m and 4.5m are smaller English models, faster on a modest machine; Phonon 4.5m only speaks its 9 voices of its own.",
+        "fr": "Chaque modèle 40m parle une langue. Le multilingue parle français, anglais, allemand, espagnol et portugais : choisissez sa langue ci-dessous. Phonon 13.3m, 6.8m et 4.5m sont des modèles anglais plus petits, plus rapides sur une machine modeste ; Phonon 4.5m ne parle qu'avec ses 9 voix intégrées."
       },
       "required": true,
       "options": [
@@ -183,6 +183,27 @@
             "en": "Phonon 31m · English (65 MB, no account)",
             "fr": "Phonon 31m · Anglais (65 Mo, sans compte)"
           }
+        },
+        {
+          "value": "phonon-13.3m-en",
+          "label": {
+            "en": "Phonon 13.3m · English (22 MB, Hugging Face account)",
+            "fr": "Phonon 13.3m · Anglais (22 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-6.8m-en",
+          "label": {
+            "en": "Phonon 6.8m · English (15 MB, Hugging Face account)",
+            "fr": "Phonon 6.8m · Anglais (15 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-4.5m-en-9voices",
+          "label": {
+            "en": "Phonon 4.5m · English, 9 voices of its own (12 MB, Hugging Face account)",
+            "fr": "Phonon 4.5m · Anglais, 9 voix intégrées (12 Mo, compte Hugging Face)"
+          }
         }
       ]
     },
@@ -210,8 +231,8 @@
       "type": "secret",
       "label": { "en": "Hugging Face token", "fr": "Token Hugging Face" },
       "description": {
-        "en": "Read token of the account that accepted the model's terms. Only used to download a 40m model, never sent to the speech engine.",
-        "fr": "Token en lecture du compte qui a accepté les conditions du modèle. Sert uniquement à télécharger un modèle 40m, jamais transmis au moteur de synthèse."
+        "en": "Read token of the account that accepted the model's terms. Only used to download a model (every model but Phonon 31m), never sent to the speech engine.",
+        "fr": "Token en lecture du compte qui a accepté les conditions du modèle. Sert uniquement à télécharger un modèle (tous sauf Phonon 31m), jamais transmis au moteur de synthèse."
       },
       "placeholder": { "en": "hf_…", "fr": "hf_…" }
     },
@@ -220,8 +241,8 @@
       "type": "section",
       "label": { "en": "Voice", "fr": "Voix" },
       "description": {
-        "en": "Choose the model's own voice or one of the voices of the Phonon catalog: listen to them on the demo page first. Only the selected voice is downloaded. Every voice works with every model, but sounds best in its own language. You can also use a voice you designed or cloned in Gradium Studio.",
-        "fr": "Choisissez la voix du modèle ou l'une des voix du catalogue Phonon : écoutez-les d'abord sur la page de démonstration. Seule la voix choisie est téléchargée. Toutes les voix fonctionnent avec tous les modèles, mais sonnent mieux dans leur langue. Vous pouvez aussi utiliser une voix créée ou clonée dans Gradium Studio."
+        "en": "Choose the model's own voice or one of the voices of the Phonon catalog: listen to them on the demo page first. Only the selected voice is downloaded. Every voice works with every model, but sounds best in its own language. You can also use a voice you designed or cloned in Gradium Studio. Phonon 4.5m only speaks its 9 voices of its own: Tilly (its default voice), Reuben, Sterling, Russell, Toby, Harper, Marlowe, Brooklyn and Freya; with any other voice, it speaks with Tilly.",
+        "fr": "Choisissez la voix du modèle ou l'une des voix du catalogue Phonon : écoutez-les d'abord sur la page de démonstration. Seule la voix choisie est téléchargée. Toutes les voix fonctionnent avec tous les modèles, mais sonnent mieux dans leur langue. Vous pouvez aussi utiliser une voix créée ou clonée dans Gradium Studio. Phonon 4.5m ne parle qu'avec ses 9 voix intégrées : Tilly (sa voix par défaut), Reuben, Sterling, Russell, Toby, Harper, Marlowe, Brooklyn et Freya ; avec toute autre voix, il parle avec Tilly."
       },
       "links": [
         {
@@ -504,6 +525,13 @@
           }
         },
         {
+          "value": "CF0NgaMwHMMrHZn0",
+          "label": {
+            "en": "English (UK) · Reuben — male, middle-aged",
+            "fr": "Anglais (Royaume-Uni) · Reuben — homme, d'âge mûr"
+          }
+        },
+        {
           "value": "JOW0vchyswkQUMDS",
           "label": {
             "en": "English (UK) · Spencer — male, middle-aged",
@@ -518,10 +546,24 @@
           }
         },
         {
+          "value": "4rdlkbxRv4m3UQTW",
+          "label": {
+            "en": "English (UK) · Tilly — female, middle-aged",
+            "fr": "Anglais (Royaume-Uni) · Tilly — femme, d'âge mûr"
+          }
+        },
+        {
           "value": "dME3IWyZBvmh1n1q",
           "label": {
             "en": "English (UK) · Toby — male, adult",
             "fr": "Anglais (Royaume-Uni) · Toby — homme, adulte"
+          }
+        },
+        {
+          "value": "D6COLz20Hw7uh3UK",
+          "label": {
+            "en": "English (US) · Brooklyn — female, young adult",
+            "fr": "Anglais (États-Unis) · Brooklyn — femme, jeune adulte"
           }
         },
         {
@@ -567,6 +609,13 @@
           }
         },
         {
+          "value": "Bla6SbVMczYnOhfK",
+          "label": {
+            "en": "English (US) · Marlowe — female, young adult",
+            "fr": "Anglais (États-Unis) · Marlowe — femme, jeune adulte"
+          }
+        },
+        {
           "value": "40QrMVgAxFiUnP9f",
           "label": {
             "en": "English (US) · Micah — male, young adult",
@@ -592,6 +641,13 @@
           "label": {
             "en": "English (US) · Russell — male, adult",
             "fr": "Anglais (États-Unis) · Russell — homme, adulte"
+          }
+        },
+        {
+          "value": "6MFfc37kq0sBjBjy",
+          "label": {
+            "en": "English (US) · Sterling — male, middle-aged",
+            "fr": "Anglais (États-Unis) · Sterling — homme, d'âge mûr"
           }
         },
         {

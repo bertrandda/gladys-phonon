@@ -257,12 +257,48 @@ export function checkpointFiles(info, quant) {
   return { files, weights };
 }
 
+// The conditioner whose values name the voices of a checkpoint that takes no
+// voice prompt (ptts `VOICE_CONDITIONER`).
+const VOICE_CONDITIONER = 'voice_name';
+
 /**
- * Conditioner names of a checkpoint config (`num_speakers`, `duration_delta`…).
- * @param {string} configPath - Local path of its config.json.
- * @returns {Promise<string[]>}
+ * The voices built into a checkpoint that speaks only those and takes no voice
+ * file (Phonon 4.5m), default first, as the speech server names them; `[]` for
+ * a checkpoint that takes voice files. Mirrors ptts 0.9 (`TTSConfig::
+ * with_table_voices` and `closed_voices`): the voices the config lists, else
+ * one per value of its `voice_name` table when it takes no voice prompt. With
+ * no voice catalog (PTTS_VOICE_CATALOG empty), the server knows them by those
+ * values, `<catalog voice_id>.<encoder>`.
+ * @param {object} config - Parsed config.json.
+ * @returns {string[]}
  */
-export async function readConditioners(configPath) {
+export function builtInVoices(config) {
+  let voices = Array.isArray(config.voices) ? config.voices : [];
+  const prepend = config.fuser?.prepend;
+  const takesVoicePrompt = !Array.isArray(prepend) || prepend.includes('speaker_wavs');
+  if (voices.length === 0 && !takesVoicePrompt) {
+    const lut = (config.conditioners ?? []).find((c) => c.name === VOICE_CONDITIONER)?.lut;
+    const values = [...(lut?.possible_values ?? [])];
+    const def = values.indexOf(lut?.default_value);
+    if (def > 0) {
+      values.unshift(...values.splice(def, 1));
+    }
+    voices = values.map((value) => ({ name: value, conditions: { [VOICE_CONDITIONER]: value } }));
+  }
+  const closed = voices.some((v) => Object.keys(v.conditions ?? {}).length > 0);
+  return closed ? voices.map((v) => v.name) : [];
+}
+
+/**
+ * What the engine needs from a checkpoint config: its conditioner names
+ * (`num_speakers`, `duration_delta`…) and its built-in voices.
+ * @param {string} configPath - Local path of its config.json.
+ * @returns {Promise<{ conditioners: string[], builtInVoices: string[] }>}
+ */
+export async function readCheckpointConfig(configPath) {
   const config = JSON.parse(await readFile(configPath, 'utf8'));
-  return (config.conditioners ?? []).map((c) => c.name).filter(Boolean);
+  return {
+    conditioners: (config.conditioners ?? []).map((c) => c.name).filter(Boolean),
+    builtInVoices: builtInVoices(config),
+  };
 }

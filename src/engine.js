@@ -17,8 +17,9 @@ import { readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { SPEECH_RATES } from './config.js';
 import { LocalizedError, messagesOf } from './errors.js';
-import { checkpointFiles, readConditioners, WEIGHTS } from './hub.js';
+import { checkpointFiles, readCheckpointConfig, WEIGHTS } from './hub.js';
 import { MODELS, normalizeLanguage, resolveModel } from './models.js';
+import { builtInName } from './voiceStore.js';
 
 export const CONTAINER = 'phonon';
 // Gladys waits 30 s for a synthesis (TTS_SYNTHESIZE_TIMEOUT_MS): keep a margin
@@ -166,13 +167,18 @@ export class Engine {
     }
 
     const voiceFilesBefore = await this.voiceStore.files();
-    const voice = await this.voiceStore.prepare(config);
+    const voice = await this.voiceStore.prepare(config, {
+      builtInVoices: checkpoint.builtInVoices,
+    });
     const voiceFiles = await this.voiceStore.files();
     if (this.superseded(generation)) {
       return;
     }
 
     const warnings = [];
+    if (voice.fallback) {
+      warnings.push(this.builtInVoicesWarning(model, checkpoint.builtInVoices));
+    }
     const env = {
       PTTS_MODEL: `${CONTAINER_MODELS_DIR}/${model.repo}/${checkpoint.sha}`,
       PTTS_LANG: lang,
@@ -243,7 +249,7 @@ export class Engine {
    * model to the commit it got (current.json, with the file listing): a model
    * installed once never needs the Hub again, and never changes under the
    * user's feet.
-   * @returns {Promise<{ sha: string, weights: string, conditioners: string[] }>}
+   * @returns {Promise<{ sha: string, weights: string, conditioners: string[], builtInVoices: string[] }>}
    */
   async ensureCheckpoint(model, config, generation) {
     const repoDir = join(this.modelsDir, model.repo);
@@ -283,7 +289,7 @@ export class Engine {
       // config.json first: on a gated model it fails fast without a token.
       for (const file of missing) {
         if (this.superseded(generation)) {
-          return { sha: info.sha, weights, conditioners: [] };
+          return { sha: info.sha, weights, conditioners: [], builtInVoices: [] };
         }
         await this.hub.ensureFile(info, file, {
           token: this.tokenFor(model, config),
@@ -298,8 +304,29 @@ export class Engine {
         JSON.stringify({ sha: info.sha, files: Object.fromEntries(info.files) }),
       );
     }
-    const conditioners = await readConditioners(this.hub.localPath(info, 'config.json'));
-    return { sha: info.sha, weights, conditioners };
+    const { conditioners, builtInVoices } = await readCheckpointConfig(
+      this.hub.localPath(info, 'config.json'),
+    );
+    return { sha: info.sha, weights, conditioners, builtInVoices };
+  }
+
+  /**
+   * The status note of a checkpoint that speaks only its built-in voices when
+   * the selected voice is not one of them: it speaks with its default voice
+   * (the first) instead. The voices go by their catalog names.
+   * @param {object} model
+   * @param {string[]} builtIn - Built-in voice names, default first.
+   * @returns {{ en: string, fr: string }}
+   */
+  builtInVoicesWarning(model, builtIn) {
+    const names = builtIn.map(
+      (name) =>
+        this.voiceStore.catalog.voices.find((v) => builtInName(v.voice_id, [name]))?.name ?? name,
+    );
+    return {
+      en: `${model.label} only speaks its own voices: ${names.join(', ')}. It speaks with ${names[0]}, its default voice: choose one of them in the voice list.`,
+      fr: `${model.label} ne parle qu’avec ses propres voix : ${names.join(', ')}. Il parle avec ${names[0]}, sa voix par défaut : choisissez-en une dans la liste des voix.`,
+    };
   }
 
   /** The Hugging Face token, for the gated models only (a stale token must not break the others). */
