@@ -259,13 +259,6 @@
           loadError: "La liste des voix n'a pas pu être chargée.",
         },
       };
-      const LANGUAGES = {
-        fr: { en: 'French', fr: 'Français' },
-        en: { en: 'English', fr: 'Anglais' },
-        de: { en: 'German', fr: 'Allemand' },
-        es: { en: 'Spanish', fr: 'Espagnol' },
-        pt: { en: 'Portuguese', fr: 'Portugais' },
-      };
       const t = (key) => (TEXT[LANG][key] !== undefined ? TEXT[LANG][key] : TEXT.en[key]);
 
       document.documentElement.lang = LANG;
@@ -367,10 +360,12 @@
         })
         .then((json) => {
           data = json;
+          // Language names come with the data (scripts/sync-voices.mjs).
+          const names = data.languages || {};
           const languages = [...new Set(data.voices.map((v) => v.language))];
           $('language').append(
             option('', t('all')),
-            ...languages.map((l) => option(l, LANGUAGES[l] ? LANGUAGES[l][LANG] : l)),
+            ...languages.map((l) => option(l, names[l] ? names[l][LANG] : l)),
           );
           $('language').value = languages.includes(LANG) ? LANG : '';
           $('gender').append(

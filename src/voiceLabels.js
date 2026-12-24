@@ -26,7 +26,23 @@ export const CUSTOM_VOICE_OPTION = {
 };
 
 // Order of the languages in the voice list (then locale, then name).
-export const LANGUAGE_ORDER = ['fr', 'en', 'de', 'es', 'pt'];
+export const LANGUAGE_ORDER = [
+  'fr',
+  'en',
+  'de',
+  'es',
+  'pt',
+  'ar',
+  'nl',
+  'fi',
+  'hi',
+  'it',
+  'ja',
+  'ko',
+  'no',
+  'pl',
+  'sv',
+];
 
 const LANGUAGES = {
   fr: { en: 'French', fr: 'Français' },
@@ -34,8 +50,19 @@ const LANGUAGES = {
   de: { en: 'German', fr: 'Allemand' },
   es: { en: 'Spanish', fr: 'Espagnol' },
   pt: { en: 'Portuguese', fr: 'Portugais' },
+  ar: { en: 'Arabic', fr: 'Arabe' },
+  nl: { en: 'Dutch', fr: 'Néerlandais' },
+  fi: { en: 'Finnish', fr: 'Finnois' },
+  hi: { en: 'Hindi', fr: 'Hindi' },
+  it: { en: 'Italian', fr: 'Italien' },
+  ja: { en: 'Japanese', fr: 'Japonais' },
+  ko: { en: 'Korean', fr: 'Coréen' },
+  no: { en: 'Norwegian', fr: 'Norvégien' },
+  pl: { en: 'Polish', fr: 'Polonais' },
+  sv: { en: 'Swedish', fr: 'Suédois' },
 };
 
+// A locale without region (the Arabic voices are `ar`) labels the language alone.
 const REGIONS = {
   'fr-fr': { en: 'France', fr: 'France' },
   'en-us': { en: 'US', fr: 'États-Unis' },
@@ -44,6 +71,15 @@ const REGIONS = {
   'es-es': { en: 'Spain', fr: 'Espagne' },
   'es-mx': { en: 'Mexico', fr: 'Mexique' },
   'pt-br': { en: 'Brazil', fr: 'Brésil' },
+  'nl-nl': { en: 'Netherlands', fr: 'Pays-Bas' },
+  'fi-fi': { en: 'Finland', fr: 'Finlande' },
+  'hi-in': { en: 'India', fr: 'Inde' },
+  'it-it': { en: 'Italy', fr: 'Italie' },
+  'ja-jp': { en: 'Japan', fr: 'Japon' },
+  'ko-kr': { en: 'South Korea', fr: 'Corée du Sud' },
+  'no-no': { en: 'Norway', fr: 'Norvège' },
+  'pl-pl': { en: 'Poland', fr: 'Pologne' },
+  'sv-se': { en: 'Sweden', fr: 'Suède' },
 };
 
 const GENDERS = {
@@ -65,7 +101,7 @@ const CHARACTER = { en: 'character', fr: 'personnage' };
 
 /**
  * Name of a language in the UI languages of Gladys (en, fr).
- * @param {string} language - ISO 639-1 code (fr, en, de, es, pt).
+ * @param {string} language - ISO 639-1 code (fr, en, de…).
  * @returns {{ en: string, fr: string }}
  */
 export function languageName(language) {

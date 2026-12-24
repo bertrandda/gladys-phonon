@@ -17,7 +17,13 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { sortVoices, voiceLabel, voiceOptions, voiceTags } from '../src/voiceLabels.js';
+import {
+  languageName,
+  sortVoices,
+  voiceLabel,
+  voiceOptions,
+  voiceTags,
+} from '../src/voiceLabels.js';
 
 export const HUB = 'https://huggingface.co';
 export const VOICES_REPO = 'gradium/phonon-voices';
@@ -33,8 +39,9 @@ const SITE_DATA = root('site/voices.json');
 
 /**
  * The sample clips of a voice, as paths in the catalog repo.
- * Layout (catalog commit 0ee1720): `samples/<size>/<lang>/<locale>/<gender>/<n>_<name>_<id>/<clip>.ogg`
- * per model size, and one `samples/<lang>/.../<n>_<name>_<id>.ogg` per voice.
+ * Layout (catalog commit bedb08b): `samples/<size>/<lang>/<locale>/<gender>/<n>_<name>_<id>/<clip>.ogg`
+ * per model size, and one `samples/<lang>/.../<n>_<name>_<id>.ogg` per voice. The voices of
+ * the languages added in December 2026 only have the latter (the demo page falls back to it).
  * @param {string[]} files - Every file of the catalog repo.
  * @param {string} voiceId - The voice id.
  * @returns {Record<string, string|null>} `{ '40m': path, '31m': path, default: path }`.
@@ -111,15 +118,18 @@ export function setVoiceOptions(manifest, catalogVoices) {
 }
 
 /**
- * Data of the demo page: the catalog plus each voice's select label and tags.
+ * Data of the demo page: the catalog plus each voice's select label and tags,
+ * and the names of its languages (in list order) for the language filter.
  * @param {{ repo: string, sha: string, voices: Array }} catalog
  * @returns {object}
  */
 export function buildSiteData(catalog) {
+  const languages = [...new Set(catalog.voices.map((voice) => voice.language))];
   return {
     repo: catalog.repo,
     sha: catalog.sha,
     base_url: `${HUB}/${catalog.repo}/resolve/${catalog.sha}/`,
+    languages: Object.fromEntries(languages.map((code) => [code, languageName(code)])),
     voices: catalog.voices.map((voice) => ({
       ...voice,
       label: voiceLabel(voice),

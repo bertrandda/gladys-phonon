@@ -50,6 +50,18 @@ test("speech without voice uses the model's own voice", async () => {
   assert.equal(server.state.requests.at(-1).voice, undefined);
 });
 
+test('speech names the language of the text only when given one', async () => {
+  reset();
+  await client.speech({ input: 'Le 3 mai', language: 'fr', deadline: Date.now() + 5000 });
+  assert.deepEqual(server.state.requests.at(-1), {
+    input: 'Le 3 mai',
+    response_format: 'mp3',
+    language: 'fr',
+  });
+  await client.speech({ input: 'May 3', language: null, deadline: Date.now() + 5000 });
+  assert.ok(!('language' in server.state.requests.at(-1)));
+});
+
 test('past the deadline, the complete frames received so far are returned', async () => {
   reset();
   Object.assign(server.state, { framesPerRequest: 100, frameDelayMs: 20 });

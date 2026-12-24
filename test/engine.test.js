@@ -17,6 +17,23 @@ const WITH_RATE = Buffer.from(
   JSON.stringify({ conditioners: [{ name: 'num_speakers' }, { name: 'duration_delta' }] }),
 );
 const WITHOUT_RATE = Buffer.from(JSON.stringify({ conditioners: [{ name: 'num_speakers' }] }));
+// Phonon 4.5m: voices built into the weights (a `voice_name` table, no voice
+// prompt), Tilly first as the table's default.
+const BUILT_IN_VOICES = Buffer.from(
+  JSON.stringify({
+    fuser: { sum: ['voice_name'], prepend: ['transcript_in_segment'] },
+    conditioners: [
+      {
+        type: 'lut',
+        name: 'voice_name',
+        lut: {
+          possible_values: ['aXMVwiUhITMrwPzd.enc@1', '4rdlkbxRv4m3UQTW.enc@1'],
+          default_value: '4rdlkbxRv4m3UQTW.enc@1',
+        },
+      },
+    ],
+  }),
+);
 const checkpoint = (config) => ({
   'config.json': config,
   'tokenizer.json': Buffer.from('{}'),
@@ -38,6 +55,14 @@ const CATALOG = {
       size: ARNAUD.length,
       sha256: createHash('sha256').update(ARNAUD).digest('hex'),
     },
+    {
+      voice_id: '4rdlkbxRv4m3UQTW',
+      name: 'Tilly',
+      language: 'en',
+      filename: 'voices/4rdlkbxRv4m3UQTW.safetensors',
+      size: null,
+      sha256: null,
+    },
   ],
 };
 
@@ -52,12 +77,20 @@ before(async () => {
   hub = await startFakeHub({
     'gradium/phonon-31m-en': { sha: 'aaa', files: checkpoint(WITH_RATE) },
     'gradium/phonon-40m-fr': { sha: 'bbb', gated: true, files: checkpoint(WITHOUT_RATE) },
+    'gradium/phonon-40m-multilingual': { sha: 'eee', gated: true, files: checkpoint(WITH_RATE) },
+    'gradium/phonon-4.5m-en-9voices': {
+      sha: 'ddd',
+      gated: true,
+      files: (({ 'default-voice.safetensors': _, ...files }) => files)(checkpoint(BUILT_IN_VOICES)),
+    },
     'gradium/phonon-voices': {
       sha: 'ccc',
       files: { 'voices/aXMVwiUhITMrwPzd.safetensors': ARNAUD },
     },
   });
-  phonon = await startFakePhonon({ voices: ['aXMVwiUhITMrwPzd'] });
+  phonon = await startFakePhonon({
+    voices: ['aXMVwiUhITMrwPzd', 'aXMVwiUhITMrwPzd.enc@1', '4rdlkbxRv4m3UQTW.enc@1'],
+  });
 });
 
 after(async () => {
@@ -321,4 +354,165 @@ test('the test action reports the generated speech', async () => {
   );
   assert.match(result.fr, /^OK : 0,2 s de parole/);
   assert.equal(phonon.state.requests.at(-1).input, 'Hello, I am the voice of Gladys.');
+});
+
+test('a model with built-in voices speaks a catalog voice by its built-in name', async () => {
+  await engine.apply(normalizeConfig({ model: 'phonon-31m-en', voice: 'aXMVwiUhITMrwPzd' }));
+  const downloads = hub.requests.filter((r) => r.path.includes('phonon-voices')).length;
+
+  const config = { model: 'phonon-4.5m-en-9voices', hf_token: 'good-token' };
+  await engine.apply(normalizeConfig({ ...config, voice: 'aXMVwiUhITMrwPzd' }));
+  assert.equal(engine.status, STATUS.READY);
+  assert.deepEqual(engine.statusMessage, {
+    en: 'Ready: Phonon 4.5m · English, voice Arnaud.',
+    fr: 'Prêt : Phonon 4.5m · English, voix Arnaud.',
+  });
+  // It takes no voice file: the folder is emptied and nothing is downloaded.
+  assert.deepEqual(await readdir(join(dir, 'voices')), []);
+  assert.equal(hub.requests.filter((r) => r.path.includes('phonon-voices')).length, downloads);
+  await engine.synthesize('Hello');
+  assert.equal(phonon.state.requests.at(-1).voice, 'aXMVwiUhITMrwPzd.enc@1');
+});
+
+test('a model with built-in voices speaks with its default one for any other voice', async () => {
+  await engine.apply(
+    normalizeConfig({
+      model: 'phonon-4.5m-en-9voices',
+      hf_token: 'good-token',
+      voice: 'custom',
+      custom_voice: 'StudioVoice01',
+    }),
+  );
+  assert.equal(engine.status, STATUS.READY);
+  assert.equal(
+    engine.statusMessage.en,
+    'Ready: Phonon 4.5m · English, its own voice. Phonon 4.5m · English only speaks its own voices: Tilly, Arnaud. It speaks with Tilly, its default voice: choose one of them in the voice list.',
+  );
+  assert.match(engine.statusMessage.fr, /ne parle qu’avec ses propres voix : Tilly, Arnaud\./);
+  await engine.synthesize('Hello');
+  assert.equal(phonon.state.requests.at(-1).voice, undefined);
+});
+
+test('the multilingual model set to "automatic" reads each text in the language of its user', async () => {
+  const config = { model: 'phonon-40m-multilingual', hf_token: 'good-token' };
+  await engine.apply(normalizeConfig({ ...config, language: 'en' }));
+  await engine.synthesize('Le 3 mai', 'fr');
+  assert.ok(!('language' in phonon.state.requests.at(-1)), 'the chosen language wins');
+
+  await engine.apply(normalizeConfig({ ...config, language: 'auto' }));
+  assert.equal(engine.status, STATUS.READY);
+  assert.equal(starts().length, 1, 'same server settings: no restart');
+  await engine.synthesize('Le 3 mai', 'fr-FR');
+  assert.equal(phonon.state.requests.at(-1).language, 'fr');
+  await engine.synthesize('3. Mai', 'de');
+  assert.equal(phonon.state.requests.at(-1).language, 'de');
+  // Unknown user, or a language the model does not speak: the server default.
+  for (const language of [null, 'it']) {
+    await engine.synthesize('3 maggio', language);
+    assert.ok(!('language' in phonon.state.requests.at(-1)), String(language));
+  }
+});
+
+test('a model of one language is never asked for another', async () => {
+  await engine.apply(normalizeConfig({ model: 'phonon-31m-en', language: 'auto' }));
+  await engine.synthesize('Hello', 'en');
+  assert.ok(!('language' in phonon.state.requests.at(-1)));
+});
+
+// Publish a new commit of the 31m model, for the length of a test.
+const REPO_31M = 'gradium/phonon-31m-en';
+function publish(t, sha, changes) {
+  const before = hub.repos[REPO_31M];
+  hub.repos[REPO_31M] = { ...before, sha, files: { ...before.files, ...changes } };
+  t.after(() => {
+    hub.repos[REPO_31M] = before;
+  });
+}
+const pinnedSha = async () =>
+  JSON.parse(await readFile(join(dir, REPO_31M, 'current.json'), 'utf8')).sha;
+
+test('updating an up-to-date model changes nothing', async (t) => {
+  const config = normalizeConfig({ model: 'phonon-31m-en' });
+  await engine.apply(config);
+  assert.equal((await engine.updateModel(config)).en, 'Phonon 31m · English is up to date.');
+  publish(t, 'aa2', { 'README.md': Buffer.from('new readme') });
+  assert.equal((await engine.updateModel(config)).fr, 'Phonon 31m · English est à jour.');
+  await engine.applying;
+  assert.equal(await pinnedSha(), 'aaa');
+  assert.equal(starts().length, 1);
+});
+
+test('updating a model fetches its new weights, then serves them', async (t) => {
+  const config = normalizeConfig({ model: 'phonon-31m-en' });
+  await engine.apply(config);
+  publish(t, 'aa2', { 'model.q8.gguf': Buffer.alloc(3_000_000, 9) });
+  // Nothing moves on its own.
+  await engine.apply(config);
+  assert.equal(await pinnedSha(), 'aaa');
+
+  const message = await engine.updateModel(config);
+  assert.match(message.en, /^A newer version of Phonon 31m · English is available \(3 MB\)/);
+  assert.match(message.fr, /\(3 Mo\)/);
+  assert.ok(await engine.synthesize('Hello'), 'the installed version speaks meanwhile');
+  await engine.applying;
+  assert.equal(engine.status, STATUS.READY);
+  assert.equal(await pinnedSha(), 'aa2');
+  assert.equal(starts().at(-1).env.PTTS_MODEL, `/models/${REPO_31M}/aa2`);
+  assert.ok(!(await exists(join(dir, REPO_31M, 'aaa'))), 'the old version is deleted');
+  assert.match((await engine.updateModel(config)).en, /up to date/);
+});
+
+test('a configuration saved during an update keeps the update', async (t) => {
+  const config = normalizeConfig({ model: 'phonon-31m-en' });
+  await engine.apply(config);
+  publish(t, 'aa2', { 'model.q8.gguf': Buffer.alloc(2048, 9) });
+  await engine.updateModel(config);
+  await engine.apply(normalizeConfig({ model: 'phonon-31m-en', voice: 'aXMVwiUhITMrwPzd' }));
+  assert.equal(engine.status, STATUS.READY);
+  assert.equal(await pinnedSha(), 'aa2');
+  assert.match(lastStatus().message.en, /voice Arnaud/);
+});
+
+test('an update never undoes a configuration saved during the check', async (t) => {
+  const config = normalizeConfig({ model: 'phonon-31m-en' });
+  await engine.apply(config);
+  publish(t, 'aa2', { 'model.q8.gguf': Buffer.alloc(2048, 9) });
+  const update = engine.updateModel(config);
+  const saved = engine.apply(normalizeConfig({ model: 'phonon-40m-fr', hf_token: 'good-token' }));
+  await Promise.all([update, saved]);
+  await engine.applying;
+  assert.match((await update).en, /nothing was updated/);
+  assert.equal(engine.ready.model.id, 'phonon-40m-fr');
+});
+
+test('an update that fails leaves the installed version speaking', async (t) => {
+  const config = normalizeConfig({ model: 'phonon-31m-en' });
+  await engine.apply(config);
+  publish(t, 'aa2', { 'model.q8.gguf': Buffer.alloc(2048, 9) });
+  // The new commit became gated: listed, but refused without a token.
+  hub.repos[REPO_31M].gated = true;
+  await engine.updateModel(config);
+  await engine.applying;
+  assert.equal(engine.status, STATUS.ERROR);
+  assert.match(lastStatus().message.en, /gated model.*keeps speaking meanwhile/);
+  assert.ok(await engine.synthesize('Hello'));
+  assert.equal(await pinnedSha(), 'aaa');
+
+  await engine.apply(config);
+  assert.equal(engine.status, STATUS.READY, 'back to the installed version');
+  assert.equal(starts().at(-1).env.PTTS_MODEL, `/models/${REPO_31M}/aaa`);
+});
+
+test('updating without the Hub is an error, not "up to date"', async () => {
+  const config = normalizeConfig({ model: 'phonon-31m-en' });
+  await engine.apply(config);
+  engine.hub.hubUrl = 'http://127.0.0.1:9';
+  await assert.rejects(engine.updateModel(config), /Cannot reach Hugging Face to look for a newer/);
+  assert.equal(engine.status, STATUS.READY);
+});
+
+test('updating needs an installed model', async () => {
+  await assert.rejects(engine.updateModel(normalizeConfig({})), /No model selected/);
+  const message = await engine.updateModel(normalizeConfig({ model: 'phonon-31m-en' }));
+  assert.match(message.en, /is not installed yet/);
 });

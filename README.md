@@ -4,10 +4,12 @@ An external integration of type `tts` for [Gladys Assistant](https://gladysassis
 speaks with Gradium's [Phonon](https://huggingface.co/gradium) text-to-speech models, **offline**,
 on the Gladys machine.
 
-- 7 models: Phonon 40m in French, English, German, Spanish, Portuguese and multilingual, and
-  Phonon 31m in English. The administrator chooses one after installing: none is selected by
-  default.
-- 102 ready-made voices from the [Phonon voice catalog](https://huggingface.co/gradium/phonon-voices),
+- 20 models: Phonon 40m in 15 languages (Arabic, Dutch, English, Finnish, French, German, Hindi,
+  Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Spanish and Swedish), Phonon 40m
+  multilingual (French, English, German, Spanish and Portuguese), and four English models: Phonon
+  31m, 13.3m, 6.8m and 4.5m (11.5 MB, which speaks only its 9 built-in voices). The administrator
+  chooses one after installing: none is selected by default.
+- 165 ready-made voices from the [Phonon voice catalog](https://huggingface.co/gradium/phonon-voices),
   to [listen to on the demo page](https://bertrandda.github.io/gladys-phonon/), plus custom voices
   from [Gradium Studio](https://studio.gradium.ai/).
 - Once the model and the voice are downloaded, no internet access is needed.
@@ -36,9 +38,10 @@ Gladys core ──WebSocket: tts.synthesize / command-result──► main conta
   to 256 MB and half a CPU). Its API streams MP3, which lets a synthesis that runs late hand back
   the speech produced so far.
 - The main container downloads the checkpoint from Hugging Face, pinned to the commit of its first
-  download, and the selected voice only, then starts the server on that local folder. The Hugging
-  Face token and the Gradium API key never leave the main container, the progress and the errors
-  show in the Configuration screen, and the previous voice keeps speaking during a download.
+  download (until the administrator runs "Update the model"), and the selected voice only, then
+  starts the server on that local folder. The Hugging Face token and the Gradium API key never leave
+  the main container, the progress and the errors show in the Configuration screen, and the previous
+  voice keeps speaking during a download.
 
 | File                                                 | Role                                                          |
 | ---------------------------------------------------- | ------------------------------------------------------------- |
@@ -94,6 +97,6 @@ Outside Docker, `MODELS_DIR` (the sub-container volume `/models`, seen from the 
 
 ## License
 
-The code is under the Apache 2.0 license. The Phonon 40m models are licensed CC BY-NC 4.0
-(non-commercial use); Phonon 31m and the voice catalog are licensed Apache 2.0. The speech server
+The code is under the Apache 2.0 license. Every Phonon model but Phonon 31m is licensed CC BY-NC
+4.0 (non-commercial use); Phonon 31m and the voice catalog are licensed Apache 2.0. The speech server
 is Gradium's [xn-ptts](https://github.com/gradium-ai/xn-ptts) (MIT or Apache 2.0).

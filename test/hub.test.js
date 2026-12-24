@@ -4,7 +4,13 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { LocalizedError } from '../src/errors.js';
-import { checkpointFiles, Hub, readConditioners } from '../src/hub.js';
+import {
+  builtInVoices,
+  checkpointFiles,
+  gitBlobId,
+  Hub,
+  readCheckpointConfig,
+} from '../src/hub.js';
 import { startFakeHub } from './helpers/fakeServers.js';
 
 const CONFIG = Buffer.from(
@@ -62,6 +68,58 @@ test('resolveRepo answers from disk when the Hub is unreachable', async () => {
   });
 });
 
+test('resolveRepo fails rather than answer from disk when asked for the latest', async () => {
+  await hub.resolveRepo('gradium/phonon-31m-en');
+  const offline = new Hub({ modelsDir: dir, hubUrl: 'http://127.0.0.1:9' });
+  await assert.rejects(
+    offline.resolveRepo('gradium/phonon-31m-en', { allowCached: false }),
+    /Cannot reach Hugging Face to look for a newer version/,
+  );
+});
+
+test('changedFiles compares contents, not commits', async (t) => {
+  const own = await mkdtemp(join(tmpdir(), 'phonon-hub-'));
+  t.after(() => rm(own, { recursive: true, force: true }));
+  const hub = new Hub({ modelsDir: own, hubUrl: fake.url });
+  const installed = await hub.resolveRepo('gradium/phonon-31m-en');
+  const files = ['config.json', 'tokenizer.json', 'model.q8.gguf', 'default-voice.safetensors'];
+  for (const file of files) {
+    await hub.ensureFile(installed, file);
+  }
+  const latest = (changes = {}) => ({
+    ...installed,
+    sha: 'zzz',
+    files: new Map([...installed.files, ...Object.entries(changes)]),
+  });
+  assert.deepEqual(await hub.changedFiles(installed, installed, files), []);
+  assert.deepEqual(
+    await hub.changedFiles(installed, latest({ 'README.md': { blobId: 'new' } }), files),
+    [],
+    'a new commit that only changes the README',
+  );
+  assert.deepEqual(
+    await hub.changedFiles(
+      installed,
+      latest({
+        'model.q8.gguf': { size: 4096, sha256: '1'.repeat(64) },
+        // Same size, no sha256: only its git id tells.
+        'config.json': {
+          size: CONFIG.length,
+          blobId: gitBlobId(Buffer.alloc(CONFIG.length, 32)),
+        },
+      }),
+      files,
+    ),
+    ['config.json', 'model.q8.gguf'],
+  );
+  // An installation of 1.0.0 recorded no git id: the local file is read.
+  for (const meta of installed.files.values()) {
+    delete meta.blobId;
+  }
+  const again = await hub.resolveRepo('gradium/phonon-31m-en');
+  assert.deepEqual(await hub.changedFiles(installed, { ...again, sha: 'zzz' }, files), []);
+});
+
 test('resolveRepo reports a missing repo', async () => {
   await assert.rejects(hub.resolveRepo('gradium/nope'), { status: 404 });
 });
@@ -113,10 +171,44 @@ test('ensureFile downloads once, reports progress and checks the content', async
   assert.equal(await hub.ensureFile(info, 'model.q8.gguf'), path);
   assert.equal(fake.requests.length, before, 'no second download');
 
-  assert.equal(
-    await readConditioners(await hub.ensureFile(info, 'config.json')).then((c) => c.length),
-    2,
+  assert.deepEqual(await readCheckpointConfig(await hub.ensureFile(info, 'config.json')), {
+    conditioners: ['num_speakers', 'duration_delta'],
+    builtInVoices: [],
+  });
+});
+
+test('builtInVoices finds the voices of a checkpoint that takes no voice file', () => {
+  const table = (prepend, defaultValue = '') => ({
+    fuser: { sum: ['voice_name'], ...(prepend ? { prepend } : {}) },
+    conditioners: [
+      {
+        type: 'lut',
+        name: 'voice_name',
+        lut: { possible_values: ['a.enc@1', 'b.enc@1', 'c.enc@1'], default_value: defaultValue },
+      },
+    ],
+  });
+  // Phonon 4.5m: a voice table and no voice prompt; its default comes first.
+  assert.deepEqual(builtInVoices(table(['transcript_in_segment'])), [
+    'a.enc@1',
+    'b.enc@1',
+    'c.enc@1',
+  ]);
+  assert.deepEqual(builtInVoices(table(['transcript_in_segment'], 'c.enc@1')), [
+    'c.enc@1',
+    'a.enc@1',
+    'b.enc@1',
+  ]);
+  // A checkpoint that takes a voice prompt (or does not say) takes voice files.
+  assert.deepEqual(builtInVoices(table(['transcript_in_segment', 'speaker_wavs'])), []);
+  assert.deepEqual(builtInVoices(table(null)), []);
+  assert.deepEqual(builtInVoices({ conditioners: [{ name: 'duration_delta' }] }), []);
+  // Voices the config lists win; only those with conditions are built in.
+  assert.deepEqual(
+    builtInVoices({ voices: [{ name: 'Tilly', conditions: { voice_name: 'a.enc@1' } }] }),
+    ['Tilly'],
   );
+  assert.deepEqual(builtInVoices({ voices: [{ name: 'v', prefix: 'voices.0' }] }), []);
 });
 
 test('ensureFile refuses a file whose checksum does not match, and leaves nothing behind', async () => {

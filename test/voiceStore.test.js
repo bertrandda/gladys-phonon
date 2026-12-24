@@ -97,6 +97,26 @@ test('selectVoice understands every kind of voice', () => {
   assert.throws(() => selectVoice({ voice: 'gone' }, CATALOG), /Unknown voice/);
 });
 
+// Built-in voices of a checkpoint that takes no voice file (Phonon 4.5m), as
+// the speech server names them: `<catalog voice_id>.<encoder>`.
+const BUILT_IN = ['NbpkqMVS3CJeq2j8.enc@1', 'Other00000000000.enc@1'];
+
+test('selectVoice maps a catalog voice to a built-in voice, and falls back otherwise', () => {
+  assert.deepEqual(selectVoice({ voice: 'NbpkqMVS3CJeq2j8' }, CATALOG, BUILT_IN), {
+    kind: 'builtin',
+    name: 'NbpkqMVS3CJeq2j8.enc@1',
+    voice: CATALOG.voices[0],
+  });
+  assert.deepEqual(selectVoice({ voice: 'default' }, CATALOG, BUILT_IN), { kind: 'default' });
+  const fallback = { kind: 'default', fallback: true };
+  assert.deepEqual(selectVoice({ voice: 'aXMVwiUhITMrwPzd' }, CATALOG, BUILT_IN), fallback);
+  assert.deepEqual(
+    selectVoice({ voice: 'custom', custom_voice: 'StudioVoice01' }, CATALOG, BUILT_IN),
+    fallback,
+  );
+  assert.deepEqual(selectVoice({ voice: 'gone' }, CATALOG, BUILT_IN), fallback);
+});
+
 test('only the selected catalog voice is downloaded, and it replaces the previous one', async () => {
   let voice = await store.prepare({ voice: 'NbpkqMVS3CJeq2j8' });
   assert.deepEqual(voice, { name: 'NbpkqMVS3CJeq2j8', label: 'Zoey' });
@@ -119,6 +139,27 @@ test("the model's own voice empties the voice folder", async () => {
   await store.prepare({ voice: 'NbpkqMVS3CJeq2j8' });
   assert.deepEqual(await store.prepare({ voice: 'default' }), { name: null, label: 'default' });
   assert.deepEqual(await store.files(), []);
+});
+
+test('a checkpoint with built-in voices downloads no voice and empties the folder', async () => {
+  await store.prepare({ voice: 'aXMVwiUhITMrwPzd' });
+  const hubRequests = hubServer.requests.length;
+  const gradiumRequests = gradiumServer.requests.length;
+
+  assert.deepEqual(
+    await store.prepare({ voice: 'NbpkqMVS3CJeq2j8' }, { builtInVoices: BUILT_IN }),
+    { name: 'NbpkqMVS3CJeq2j8.enc@1', label: 'Zoey' },
+  );
+  assert.deepEqual(await store.files(), []);
+  assert.deepEqual(
+    await store.prepare(
+      { voice: 'custom', custom_voice: 'StudioVoice01', gradium_api_key: 'good-key' },
+      { builtInVoices: BUILT_IN },
+    ),
+    { name: null, label: 'default', fallback: true },
+  );
+  assert.equal(hubServer.requests.length, hubRequests, 'no voice downloaded');
+  assert.equal(gradiumServer.requests.length, gradiumRequests, 'Gradium not called');
 });
 
 test('a custom voice comes from Gradium Studio with the API key', async () => {

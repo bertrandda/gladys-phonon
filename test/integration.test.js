@@ -150,6 +150,18 @@ test('list_gradium_voices shows the IDs of the account voices', async () => {
   assert.match(refused.error, /refused the API key/);
 });
 
+test('update_model says whether there is a newer version', async () => {
+  await install({ model: 'phonon-31m-en' });
+  const ack = await gladys.fake.action('update_model', {});
+  assert.equal(ack.success, true);
+  assert.equal(ack.data.message.fr, 'Phonon 31m · English est à jour.');
+
+  await install();
+  const refused = await gladys.fake.action('update_model', {});
+  assert.equal(refused.success, false);
+  assert.match(refused.error, /No model selected/);
+});
+
 test('restart_engine restarts the server and answers at once', async () => {
   await install({ model: 'phonon-31m-en' });
   const ack = await gladys.fake.action('restart_engine', {});

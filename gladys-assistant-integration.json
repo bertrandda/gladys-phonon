@@ -15,7 +15,7 @@
   "containers": [
     {
       "name": "phonon",
-      "docker_image": "ghcr.io/gradium-ai/ptts-openai-server:0.4.1",
+      "docker_image": "ghcr.io/gradium-ai/ptts-openai-server:0.10.1",
       "start": "manual",
       "volumes": ["/models"],
       "memory_mb": 1024,
@@ -34,8 +34,8 @@
       "type": "section",
       "label": { "en": "Phonon model", "fr": "Modèle Phonon" },
       "description": {
-        "en": "Nothing is downloaded and Gladys cannot speak until you choose a model and save. The 40m models need a free Hugging Face account: open the model page, accept its terms (approval is instant), then create a read token. They are licensed CC BY-NC 4.0 (non-commercial use). Phonon 31m (English) is Apache 2.0 and needs no account. Once downloaded, everything runs offline.",
-        "fr": "Rien n'est téléchargé et Gladys ne peut pas parler tant que vous n'avez pas choisi un modèle et enregistré. Les modèles 40m demandent un compte Hugging Face gratuit : ouvrez la page du modèle, acceptez ses conditions (validation immédiate), puis créez un token en lecture. Ils sont sous licence CC BY-NC 4.0 (usage non commercial). Phonon 31m (anglais) est sous licence Apache 2.0 et ne demande pas de compte. Une fois téléchargé, tout fonctionne hors ligne."
+        "en": "Nothing is downloaded and Gladys cannot speak until you choose a model and save. Every model but Phonon 31m needs a free Hugging Face account: open the model page, accept its terms (approval is instant), then create a read token. They are licensed CC BY-NC 4.0 (non-commercial use). Phonon 31m (English) is Apache 2.0 and needs no account. Once downloaded, everything runs offline.",
+        "fr": "Rien n'est téléchargé et Gladys ne peut pas parler tant que vous n'avez pas choisi un modèle et enregistré. Tous les modèles sauf Phonon 31m demandent un compte Hugging Face gratuit : ouvrez la page du modèle, acceptez ses conditions (validation immédiate), puis créez un token en lecture. Ils sont sous licence CC BY-NC 4.0 (usage non commercial). Phonon 31m (anglais) est sous licence Apache 2.0 et ne demande pas de compte. Une fois téléchargé, tout fonctionne hors ligne."
       },
       "links": [
         {
@@ -60,8 +60,8 @@
       "type": "select",
       "label": { "en": "Model", "fr": "Modèle" },
       "description": {
-        "en": "Each 40m model speaks one language. The multilingual one speaks all five: pick its language below.",
-        "fr": "Chaque modèle 40m parle une langue. Le multilingue parle les cinq : choisissez sa langue ci-dessous."
+        "en": "Each 40m model speaks one language. The multilingual one speaks French, English, German, Spanish and Portuguese: pick its language below. Phonon 13.3m, 6.8m and 4.5m are smaller English models, faster on a modest machine; Phonon 4.5m only speaks its 9 built-in voices.",
+        "fr": "Chaque modèle 40m parle une langue. Le multilingue parle français, anglais, allemand, espagnol et portugais : choisissez sa langue ci-dessous. Phonon 13.3m, 6.8m et 4.5m sont des modèles anglais plus petits, plus rapides sur une machine modeste ; Phonon 4.5m ne parle qu'avec ses 9 voix intégrées."
       },
       "required": true,
       "options": [
@@ -101,6 +101,76 @@
           }
         },
         {
+          "value": "phonon-40m-ar",
+          "label": {
+            "en": "Phonon 40m · Arabic (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Arabe (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-nl",
+          "label": {
+            "en": "Phonon 40m · Dutch (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Néerlandais (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-fi",
+          "label": {
+            "en": "Phonon 40m · Finnish (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Finnois (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-hi",
+          "label": {
+            "en": "Phonon 40m · Hindi (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Hindi (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-it",
+          "label": {
+            "en": "Phonon 40m · Italian (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Italien (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-ja",
+          "label": {
+            "en": "Phonon 40m · Japanese (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Japonais (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-ko",
+          "label": {
+            "en": "Phonon 40m · Korean (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Coréen (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-no",
+          "label": {
+            "en": "Phonon 40m · Norwegian (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Norvégien (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-pl",
+          "label": {
+            "en": "Phonon 40m · Polish (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Polonais (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-40m-sv",
+          "label": {
+            "en": "Phonon 40m · Swedish (75 MB, Hugging Face account)",
+            "fr": "Phonon 40m · Suédois (75 Mo, compte Hugging Face)"
+          }
+        },
+        {
           "value": "phonon-40m-multilingual",
           "label": {
             "en": "Phonon 40m · Multilingual (75 MB, Hugging Face account)",
@@ -113,6 +183,27 @@
             "en": "Phonon 31m · English (65 MB, no account)",
             "fr": "Phonon 31m · Anglais (65 Mo, sans compte)"
           }
+        },
+        {
+          "value": "phonon-13.3m-en",
+          "label": {
+            "en": "Phonon 13.3m · English (22 MB, Hugging Face account)",
+            "fr": "Phonon 13.3m · Anglais (22 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-6.8m-en",
+          "label": {
+            "en": "Phonon 6.8m · English (15 MB, Hugging Face account)",
+            "fr": "Phonon 6.8m · Anglais (15 Mo, compte Hugging Face)"
+          }
+        },
+        {
+          "value": "phonon-4.5m-en-9voices",
+          "label": {
+            "en": "Phonon 4.5m · English, 9 built-in voices (12 MB, Hugging Face account)",
+            "fr": "Phonon 4.5m · Anglais, 9 voix intégrées (12 Mo, compte Hugging Face)"
+          }
         }
       ]
     },
@@ -124,10 +215,17 @@
         "fr": "Langue (modèle multilingue uniquement)"
       },
       "description": {
-        "en": "How numbers, dates and symbols are read out. Ignored by the single-language models.",
-        "fr": "Façon de lire les nombres, les dates et les symboles. Ignoré par les modèles d'une seule langue."
+        "en": "How numbers, dates and symbols are read out. Automatic follows the language of the user Gladys speaks to; a scene uses the first administrator's. Choose a language if your scenes are written in another one. Ignored by the single-language models.",
+        "fr": "Façon de lire les nombres, les dates et les symboles. Automatique suit la langue de l'utilisateur à qui Gladys parle ; une scène prend celle du premier administrateur. Choisissez une langue si vos scènes sont écrites dans une autre. Ignoré par les modèles d'une seule langue."
       },
       "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic (the user's language)",
+            "fr": "Automatique (langue de l'utilisateur)"
+          }
+        },
         { "value": "fr", "label": { "en": "French", "fr": "Français" } },
         { "value": "en", "label": { "en": "English", "fr": "Anglais" } },
         { "value": "de", "label": { "en": "German", "fr": "Allemand" } },
@@ -140,8 +238,8 @@
       "type": "secret",
       "label": { "en": "Hugging Face token", "fr": "Token Hugging Face" },
       "description": {
-        "en": "Read token of the account that accepted the model's terms. Only used to download a 40m model, never sent to the speech engine.",
-        "fr": "Token en lecture du compte qui a accepté les conditions du modèle. Sert uniquement à télécharger un modèle 40m, jamais transmis au moteur de synthèse."
+        "en": "Read token of the account that accepted the model's terms. Only used to download a model (every model but Phonon 31m), never sent to the speech engine.",
+        "fr": "Token en lecture du compte qui a accepté les conditions du modèle. Sert uniquement à télécharger un modèle (tous sauf Phonon 31m), jamais transmis au moteur de synthèse."
       },
       "placeholder": { "en": "hf_…", "fr": "hf_…" }
     },
@@ -150,8 +248,8 @@
       "type": "section",
       "label": { "en": "Voice", "fr": "Voix" },
       "description": {
-        "en": "Choose the model's own voice or one of the voices of the Phonon catalog: listen to them on the demo page first. Only the selected voice is downloaded. Every voice works with every model, but sounds best in its own language. You can also use a voice you designed or cloned in Gradium Studio.",
-        "fr": "Choisissez la voix du modèle ou l'une des voix du catalogue Phonon : écoutez-les d'abord sur la page de démonstration. Seule la voix choisie est téléchargée. Toutes les voix fonctionnent avec tous les modèles, mais sonnent mieux dans leur langue. Vous pouvez aussi utiliser une voix créée ou clonée dans Gradium Studio."
+        "en": "Choose the model's own voice or one of the voices of the Phonon catalog: listen to them on the demo page first. Only the selected voice is downloaded. Every voice works with every model, but sounds best in its own language. You can also use a voice you designed or cloned in Gradium Studio. Phonon 4.5m only speaks its 9 built-in voices: Tilly (its default voice), Reuben, Sterling, Russell, Toby, Harper, Marlowe, Brooklyn and Freya; with any other voice, it speaks with Tilly.",
+        "fr": "Choisissez la voix du modèle ou l'une des voix du catalogue Phonon : écoutez-les d'abord sur la page de démonstration. Seule la voix choisie est téléchargée. Toutes les voix fonctionnent avec tous les modèles, mais sonnent mieux dans leur langue. Vous pouvez aussi utiliser une voix créée ou clonée dans Gradium Studio. Phonon 4.5m ne parle qu'avec ses 9 voix intégrées : Tilly (sa voix par défaut), Reuben, Sterling, Russell, Toby, Harper, Marlowe, Brooklyn et Freya ; avec toute autre voix, il parle avec Tilly."
       },
       "links": [
         {
@@ -434,6 +532,13 @@
           }
         },
         {
+          "value": "CF0NgaMwHMMrHZn0",
+          "label": {
+            "en": "English (UK) · Reuben — male, middle-aged",
+            "fr": "Anglais (Royaume-Uni) · Reuben — homme, d'âge mûr"
+          }
+        },
+        {
           "value": "JOW0vchyswkQUMDS",
           "label": {
             "en": "English (UK) · Spencer — male, middle-aged",
@@ -448,10 +553,24 @@
           }
         },
         {
+          "value": "4rdlkbxRv4m3UQTW",
+          "label": {
+            "en": "English (UK) · Tilly — female, middle-aged",
+            "fr": "Anglais (Royaume-Uni) · Tilly — femme, d'âge mûr"
+          }
+        },
+        {
           "value": "dME3IWyZBvmh1n1q",
           "label": {
             "en": "English (UK) · Toby — male, adult",
             "fr": "Anglais (Royaume-Uni) · Toby — homme, adulte"
+          }
+        },
+        {
+          "value": "D6COLz20Hw7uh3UK",
+          "label": {
+            "en": "English (US) · Brooklyn — female, young adult",
+            "fr": "Anglais (États-Unis) · Brooklyn — femme, jeune adulte"
           }
         },
         {
@@ -497,6 +616,13 @@
           }
         },
         {
+          "value": "Bla6SbVMczYnOhfK",
+          "label": {
+            "en": "English (US) · Marlowe — female, young adult",
+            "fr": "Anglais (États-Unis) · Marlowe — femme, jeune adulte"
+          }
+        },
+        {
           "value": "40QrMVgAxFiUnP9f",
           "label": {
             "en": "English (US) · Micah — male, young adult",
@@ -522,6 +648,13 @@
           "label": {
             "en": "English (US) · Russell — male, adult",
             "fr": "Anglais (États-Unis) · Russell — homme, adulte"
+          }
+        },
+        {
+          "value": "6MFfc37kq0sBjBjy",
+          "label": {
+            "en": "English (US) · Sterling — male, middle-aged",
+            "fr": "Anglais (États-Unis) · Sterling — homme, d'âge mûr"
           }
         },
         {
@@ -889,6 +1022,412 @@
           }
         },
         {
+          "value": "tXOcU3EZ6Iigoooy",
+          "label": {
+            "en": "Arabic · Ammar — male, middle-aged",
+            "fr": "Arabe · Ammar — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "RX79B6PN2qWr6sGA",
+          "label": {
+            "en": "Arabic · Asma — female, young adult",
+            "fr": "Arabe · Asma — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "mEJ34ERFCMzvH7hM",
+          "label": {
+            "en": "Arabic · Bilal — male, middle-aged",
+            "fr": "Arabe · Bilal — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "wqZDmYnNtlsuBaDn",
+          "label": {
+            "en": "Arabic · Suhaib — male, middle-aged",
+            "fr": "Arabe · Suhaib — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "ZNlfF1JSkEzvVvzA",
+          "label": {
+            "en": "Arabic · Tala — female, young adult",
+            "fr": "Arabe · Tala — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "PUoFLcuDs7uLLVcB",
+          "label": {
+            "en": "Arabic · Zainab — female, young adult",
+            "fr": "Arabe · Zainab — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "lrAO0rYsFwoBIdpH",
+          "label": {
+            "en": "Dutch (Netherlands) · Annemiek — female, middle-aged",
+            "fr": "Néerlandais (Pays-Bas) · Annemiek — femme, d'âge mûr"
+          }
+        },
+        {
+          "value": "xHb5UQPRvbzBPuhX",
+          "label": {
+            "en": "Dutch (Netherlands) · Eva — female, young adult",
+            "fr": "Néerlandais (Pays-Bas) · Eva — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "TMGTBijOEMQhDd6x",
+          "label": {
+            "en": "Dutch (Netherlands) · Ingrid — female, middle-aged",
+            "fr": "Néerlandais (Pays-Bas) · Ingrid — femme, d'âge mûr"
+          }
+        },
+        {
+          "value": "bdMubAaVnuVJ9YoF",
+          "label": {
+            "en": "Dutch (Netherlands) · Maarten — male, middle-aged",
+            "fr": "Néerlandais (Pays-Bas) · Maarten — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "7PHhi7FbtTtc6KqE",
+          "label": {
+            "en": "Dutch (Netherlands) · Rutger — male, middle-aged",
+            "fr": "Néerlandais (Pays-Bas) · Rutger — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "VsPYagmioRP34WvJ",
+          "label": {
+            "en": "Dutch (Netherlands) · Thijs — male, middle-aged",
+            "fr": "Néerlandais (Pays-Bas) · Thijs — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "GaFJ6DaiBtM9Q0ur",
+          "label": {
+            "en": "Finnish (Finland) · Aino — female, young adult",
+            "fr": "Finnois (Finlande) · Aino — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "gfk9VOQEKFfIIUez",
+          "label": {
+            "en": "Finnish (Finland) · Emmi — female, young adult",
+            "fr": "Finnois (Finlande) · Emmi — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "CcbGTEi5TjGqfxy8",
+          "label": {
+            "en": "Finnish (Finland) · Juha — male, middle-aged",
+            "fr": "Finnois (Finlande) · Juha — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "FNNORZdLMmuYp91E",
+          "label": {
+            "en": "Finnish (Finland) · Petri — male, middle-aged",
+            "fr": "Finnois (Finlande) · Petri — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "NdveHDEwQSnuPmlA",
+          "label": {
+            "en": "Finnish (Finland) · Sami — male, middle-aged",
+            "fr": "Finnois (Finlande) · Sami — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "jVVCNYgum8HHwQ3e",
+          "label": {
+            "en": "Hindi (India) · Aditya — male, middle-aged",
+            "fr": "Hindi (Inde) · Aditya — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "SQgpIzX5a9SGAWKG",
+          "label": {
+            "en": "Hindi (India) · Neha — female, young adult",
+            "fr": "Hindi (Inde) · Neha — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "jFWJL3QSYTW93PXP",
+          "label": {
+            "en": "Hindi (India) · Priya — female, young adult",
+            "fr": "Hindi (Inde) · Priya — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "PvPzJDkSRwW4LuQK",
+          "label": {
+            "en": "Hindi (India) · Rahul — male, middle-aged",
+            "fr": "Hindi (Inde) · Rahul — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "kZLaGesrIKfpKwyV",
+          "label": {
+            "en": "Hindi (India) · Shreya — female, young adult",
+            "fr": "Hindi (Inde) · Shreya — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "Rvx7upiOiOQ1q1mC",
+          "label": {
+            "en": "Hindi (India) · Siddharth — male, middle-aged",
+            "fr": "Hindi (Inde) · Siddharth — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "G6wDuPnpBxf1NQIz",
+          "label": {
+            "en": "Italian (Italy) · Corrado — male, middle-aged",
+            "fr": "Italien (Italie) · Corrado — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "1QupXFbRKqU8ni74",
+          "label": {
+            "en": "Italian (Italy) · Francesca — female, young adult",
+            "fr": "Italien (Italie) · Francesca — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "63hMklyfBFgOe0Im",
+          "label": {
+            "en": "Italian (Italy) · Giulia — female, young adult",
+            "fr": "Italien (Italie) · Giulia — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "BxI28qurKTzagdm8",
+          "label": {
+            "en": "Italian (Italy) · Luca — male, middle-aged",
+            "fr": "Italien (Italie) · Luca — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "WBWFrHMTL955tQO7",
+          "label": {
+            "en": "Italian (Italy) · Martina — female, young adult",
+            "fr": "Italien (Italie) · Martina — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "7P5WbpIP4WLo1Py8",
+          "label": {
+            "en": "Italian (Italy) · Matteo — male, middle-aged",
+            "fr": "Italien (Italie) · Matteo — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "DKEh7gWf5QisCWB8",
+          "label": {
+            "en": "Japanese (Japan) · Haruka — female, young adult",
+            "fr": "Japonais (Japon) · Haruka — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "oTELpIPLXz0V1T0X",
+          "label": {
+            "en": "Japanese (Japan) · Haruto — male, middle-aged",
+            "fr": "Japonais (Japon) · Haruto — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "P9Jm4SxNHyfNo00n",
+          "label": {
+            "en": "Japanese (Japan) · Kenji — male, middle-aged",
+            "fr": "Japonais (Japon) · Kenji — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "NzvUwgIwDOX0yHRH",
+          "label": {
+            "en": "Japanese (Japan) · Rina — female, young adult",
+            "fr": "Japonais (Japon) · Rina — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "X4bPnlXBXoWuBrEY",
+          "label": {
+            "en": "Japanese (Japan) · Takumi — male, middle-aged",
+            "fr": "Japonais (Japon) · Takumi — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "hbEXKABK1hUi4NQZ",
+          "label": {
+            "en": "Japanese (Japan) · Yui — female, young adult",
+            "fr": "Japonais (Japon) · Yui — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "HCTEsoihszkrGi2w",
+          "label": {
+            "en": "Korean (South Korea) · Hyesun — female, middle-aged",
+            "fr": "Coréen (Corée du Sud) · Hyesun — femme, d'âge mûr"
+          }
+        },
+        {
+          "value": "6IV9sp4Tw1mEQxLL",
+          "label": {
+            "en": "Korean (South Korea) · Hyunwoo — male, middle-aged",
+            "fr": "Coréen (Corée du Sud) · Hyunwoo — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "aQtjZAz2UFAnBlsT",
+          "label": {
+            "en": "Korean (South Korea) · Jinwoo — male, middle-aged",
+            "fr": "Coréen (Corée du Sud) · Jinwoo — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "QXVwBfAKlTCQJyrp",
+          "label": {
+            "en": "Korean (South Korea) · Kyungmin — male, middle-aged",
+            "fr": "Coréen (Corée du Sud) · Kyungmin — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "H0WjBRkRqKpzxPh5",
+          "label": {
+            "en": "Korean (South Korea) · Mijin — female, middle-aged",
+            "fr": "Coréen (Corée du Sud) · Mijin — femme, d'âge mûr"
+          }
+        },
+        {
+          "value": "m53CDWnTOObw46D8",
+          "label": {
+            "en": "Korean (South Korea) · Yerin — female, young adult",
+            "fr": "Coréen (Corée du Sud) · Yerin — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "6xtZodQeUOVgDiC9",
+          "label": {
+            "en": "Norwegian (Norway) · Eirik — male, middle-aged",
+            "fr": "Norvégien (Norvège) · Eirik — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "TpKpxbBelOMORwqI",
+          "label": {
+            "en": "Norwegian (Norway) · Hanne — female, young adult",
+            "fr": "Norvégien (Norvège) · Hanne — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "43ZbaUGrnA3H4fWf",
+          "label": {
+            "en": "Norwegian (Norway) · Kjetil — male, middle-aged",
+            "fr": "Norvégien (Norvège) · Kjetil — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "SiKWGHafDxoBjXeT",
+          "label": {
+            "en": "Norwegian (Norway) · Marte — female, young adult",
+            "fr": "Norvégien (Norvège) · Marte — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "Zmp54cW7BVIYDY3P",
+          "label": {
+            "en": "Norwegian (Norway) · Morten — male, middle-aged",
+            "fr": "Norvégien (Norvège) · Morten — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "AdkkAibS2NuBXIoo",
+          "label": {
+            "en": "Polish (Poland) · Karolina — female, young adult",
+            "fr": "Polonais (Pologne) · Karolina — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "0Pak5sD3E4uyVSpb",
+          "label": {
+            "en": "Polish (Poland) · Łukasz — male, middle-aged",
+            "fr": "Polonais (Pologne) · Łukasz — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "wzz1LszeW9kOSsYy",
+          "label": {
+            "en": "Polish (Poland) · Marta — female, middle-aged",
+            "fr": "Polonais (Pologne) · Marta — femme, d'âge mûr"
+          }
+        },
+        {
+          "value": "1JsurIoznDCTSXrT",
+          "label": {
+            "en": "Polish (Poland) · Michał — male, middle-aged",
+            "fr": "Polonais (Pologne) · Michał — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "3cGDqxECSIwbbKst",
+          "label": {
+            "en": "Polish (Poland) · Natalia — female, middle-aged",
+            "fr": "Polonais (Pologne) · Natalia — femme, d'âge mûr"
+          }
+        },
+        {
+          "value": "HRhovt10DHZWtLT9",
+          "label": {
+            "en": "Polish (Poland) · Paweł — male, middle-aged",
+            "fr": "Polonais (Pologne) · Paweł — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "h3eV32E3eQhK6fq7",
+          "label": {
+            "en": "Swedish (Sweden) · Fredrik — male, middle-aged",
+            "fr": "Suédois (Suède) · Fredrik — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "Ziz51z9s7PXM52FN",
+          "label": {
+            "en": "Swedish (Sweden) · Gustav — male, middle-aged",
+            "fr": "Suédois (Suède) · Gustav — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "P8ikEI8UDKhWxyEN",
+          "label": {
+            "en": "Swedish (Sweden) · Lovisa — female, young adult",
+            "fr": "Suédois (Suède) · Lovisa — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "q7ZenNgV6r3XSqGz",
+          "label": {
+            "en": "Swedish (Sweden) · Maja — female, young adult",
+            "fr": "Suédois (Suède) · Maja — femme, jeune adulte"
+          }
+        },
+        {
+          "value": "PiP1wSh70Cudzh8r",
+          "label": {
+            "en": "Swedish (Sweden) · Mattias — male, middle-aged",
+            "fr": "Suédois (Suède) · Mattias — homme, d'âge mûr"
+          }
+        },
+        {
+          "value": "FYQOG9zCxVD3xpaD",
+          "label": {
+            "en": "Swedish (Sweden) · Saga — female, young adult",
+            "fr": "Suédois (Suède) · Saga — femme, jeune adulte"
+          }
+        },
+        {
           "value": "custom",
           "label": {
             "en": "Custom voice (Gradium Studio, see below)",
@@ -981,6 +1520,18 @@
       "description": {
         "en": "Shows the ID of every voice of your Gradium account (needs the Gradium API key, saved).",
         "fr": "Affiche l'identifiant de chaque voix de votre compte Gradium (nécessite la clé API Gradium, enregistrée)."
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "key": "update_model",
+      "label": {
+        "en": "Update the model",
+        "fr": "Mettre à jour le modèle"
+      },
+      "description": {
+        "en": "Looks on Hugging Face for a newer version of the installed model, and downloads it if there is one. An installed model never changes otherwise.",
+        "fr": "Cherche sur Hugging Face une version plus récente du modèle installé, et la télécharge s'il y en a une. Sans cela, un modèle installé ne change jamais."
       },
       "timeout_seconds": 30
     },

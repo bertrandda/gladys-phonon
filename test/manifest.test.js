@@ -8,9 +8,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { DEFAULT_CONFIG, QUANTS, SPEECH_RATES } from '../src/config.js';
-import { MODELS, SUPPORTED_LANGUAGES } from '../src/models.js';
+import { LANGUAGE_AUTO, MODELS, MULTILINGUAL_LANGUAGES } from '../src/models.js';
 import { catalog } from '../src/catalog.js';
-import { voiceOptions } from '../src/voiceLabels.js';
+import { TEST_SENTENCES } from '../src/engine.js';
+import { languageName, voiceOptions } from '../src/voiceLabels.js';
 
 const manifest = JSON.parse(
   await readFile(new URL('../gladys-assistant-integration.json', import.meta.url), 'utf8'),
@@ -20,7 +21,7 @@ const field = (key) => manifest.config_schema.find((f) => f.key === key);
 const values = (key) => field(key).options.map((o) => o.value);
 
 // Actions registered by src/integration.js.
-const ACTIONS = ['test_voice', 'list_gradium_voices', 'restart_engine'];
+const ACTIONS = ['test_voice', 'list_gradium_voices', 'update_model', 'restart_engine'];
 
 test('the manifest declares a TTS provider on the voice assistant shelf', () => {
   assert.equal(manifest.manifest_version, 1);
@@ -73,8 +74,21 @@ test('the model has no default: Gladys cannot speak until the administrator pick
   );
 });
 
-test('the language select lists the languages of the multilingual model', () => {
-  assert.deepEqual(values('language'), SUPPORTED_LANGUAGES);
+test('the language select lists "automatic", then the languages of the multilingual model', () => {
+  assert.deepEqual(values('language'), [LANGUAGE_AUTO, ...MULTILINGUAL_LANGUAGES]);
+});
+
+test('every language of the models and the catalog has a name, and every model a test sentence', () => {
+  const modelLanguages = new Set(MODELS.flatMap((m) => m.languages));
+  const catalogLanguages = new Set(catalog.voices.map((v) => v.language));
+  for (const code of new Set([...modelLanguages, ...catalogLanguages])) {
+    // languageName falls back to the bare code: the labels would read `ja · Yui`.
+    assert.notEqual(languageName(code).en, code, `no English name for ${code}`);
+    assert.notEqual(languageName(code).fr, code, `no French name for ${code}`);
+  }
+  for (const code of modelLanguages) {
+    assert.ok(TEST_SENTENCES[code], `no test sentence in ${code}`);
+  }
 });
 
 test('the voice select lists the default voice, the pinned catalog, then the custom voice', () => {
