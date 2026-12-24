@@ -63,6 +63,20 @@ Seuls le modèle et la voix sélectionnés sont gardés sur le disque : changer 
 modèle ou de voix supprime les précédents. Pendant le téléchargement d'un
 nouveau modèle, la voix actuelle continue de parler.
 
+### Langue du modèle multilingue
+
+La langue règle la façon de lire les nombres, les dates et les symboles. Avec
+**Automatique**, chaque texte est lu dans la langue que Gladys indique :
+
+- un texte prononcé pour un utilisateur (un message qu'il envoie à une enceinte,
+  par exemple) prend la langue de cet utilisateur ;
+- une scène n'a pas d'utilisateur : Gladys donne la langue du **premier
+  administrateur**. Si vos scènes sont écrites dans une autre langue,
+  choisissez cette langue plutôt qu'Automatique ;
+- si la langue est inconnue, ou ne fait pas partie des cinq que le modèle
+  parle, le texte est lu comme de l'anglais. **Tester la voix** n'a pas non
+  plus d'utilisateur : l'action parle anglais.
+
 ### Voix personnalisée (Gradium Studio)
 
 Une voix créée ou clonée dans [Gradium Studio](https://studio.gradium.ai/)
@@ -89,6 +103,12 @@ Vous pouvez aussi y indiquer l'URL https d'un fichier de voix Phonon
 - **Tester la voix** : synthétise une phrase (la vôtre, ou une phrase
   d'exemple) et indique la durée de parole générée et le temps de calcul.
 - **Lister mes voix Gradium Studio** : voir ci-dessus.
+- **Mettre à jour le modèle** : un modèle installé ne change jamais de
+  lui-même, même quand Gradium en publie une nouvelle version. Cette action en
+  cherche une sur Hugging Face et ne la télécharge que si le modèle a vraiment
+  changé. La version actuelle continue de parler en attendant. Les modèles 40m
+  français et allemand ont été republiés le 11 décembre 2026 : lancez-la si
+  vous en avez installé un avant.
 - **Relancer le moteur vocal** : relance le téléchargement et redémarre le
   moteur, par exemple après une coupure réseau.
 
@@ -99,9 +119,8 @@ Vous pouvez aussi y indiquer l'URL https d'un fichier de voix Phonon
   Les annonces des scènes, elles, parlent normalement.
 - Gladys attend une synthèse **30 secondes** au plus. Sur une machine modeste,
   un texte très long est coupé et seul son début est prononcé.
-- Une seule langue par modèle (celle du modèle, ou celle choisie pour le
-  multilingue) : un texte dans une autre langue est lu avec l'accent du
-  modèle.
+- Un modèle d'une seule langue lit tous les textes avec l'accent de sa langue.
+  Seul le modèle multilingue en parle plusieurs.
 - **Phonon 4.5m** ne parle qu'avec ses 9 voix intégrées : avec toute autre voix
   (une autre voix du catalogue, une voix personnalisée), il parle avec Tilly,
   et l'état l'indique.

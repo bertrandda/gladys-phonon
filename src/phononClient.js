@@ -92,10 +92,12 @@ export class PhononClient {
    * @param {object} options
    * @param {string} options.input - Text to speak.
    * @param {string|null} [options.voice] - Server voice name; null: the model's own voice.
+   * @param {string|null} [options.language] - How to read numbers, dates and symbols in this
+   *   text (server 0.10+, not part of OpenAI's API); null: the server's PTTS_LANG.
    * @param {number} options.deadline - Epoch milliseconds.
    * @returns {Promise<{ audio: Buffer, partial: boolean }>}
    */
-  async speech({ input, voice = null, deadline }) {
+  async speech({ input, voice = null, language = null, deadline }) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), Math.max(0, deadline - Date.now()));
     try {
@@ -104,7 +106,12 @@ export class PhononClient {
         response = await this.fetch(`${this.baseUrl}/v1/audio/speech`, {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ input, response_format: 'mp3', ...(voice ? { voice } : {}) }),
+          body: JSON.stringify({
+            input,
+            response_format: 'mp3',
+            ...(voice ? { voice } : {}),
+            ...(language ? { language } : {}),
+          }),
           signal: controller.signal,
         });
       } catch (e) {

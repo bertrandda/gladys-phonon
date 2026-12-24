@@ -47,7 +47,7 @@ selected by default and nothing is downloaded.
    [voice demo page](https://bertrandda.github.io/gladys-phonon/), which shows
    the exact name to pick in the list. Every voice works with every model, but
    sounds best in its own language, except with Phonon 4.5m, which only speaks
-   its 9 voices of its own: Tilly (its default voice), Reuben, Sterling,
+   its 9 built-in voices: Tilly (its default voice), Reuben, Sterling,
    Russell, Toby, Harper, Marlowe, Brooklyn and Freya.
 5. Save. The status at the top of the screen follows the download (about
    75 MB for a 40m model), then the engine startup, until **Ready**.
@@ -59,6 +59,20 @@ Your "Play a notification" scenes now speak with Phonon.
 Only the selected model and voice are kept on disk: switching model or voice
 deletes the previous ones. While a new model downloads, the current voice keeps
 speaking.
+
+### Language of the multilingual model
+
+The language sets how numbers, dates and symbols are read out. With
+**Automatic**, each text is read in the language Gladys gives with it:
+
+- a text spoken for a user (a message they send to a speaker, for instance) uses
+  the language of that user;
+- a scene has no user behind it: Gladys gives the language of the **first
+  administrator**. If your scenes are written in another language, choose that
+  language instead of Automatic;
+- when the language is unknown, or not one of the five the model speaks, the
+  text is read as English. **Test the voice** has no user either: it speaks
+  English.
 
 ### Custom voice (Gradium Studio)
 
@@ -86,6 +100,11 @@ there. The voice is downloaded once.
 - **Test the voice**: synthesizes a sentence (yours, or a sample one) and
   reports the length of the generated speech and the computing time.
 - **List my Gradium Studio voices**: see above.
+- **Update the model**: an installed model never changes on its own, even when
+  Gradium publishes a new version. This action looks for one on Hugging Face
+  and downloads it only if the model really changed. The current version keeps
+  speaking meanwhile. The French and German 40m models were republished on
+  11 December 2026: run it if you installed one of them before.
 - **Restart the speech engine**: retries the download and restarts the engine,
   for instance after a network outage.
 
@@ -96,9 +115,9 @@ there. The voice is downloaded once.
   local network. Scene announcements speak normally.
 - Gladys waits **30 seconds** at most for a synthesis. On a modest machine, a
   very long text is cut and only its beginning is spoken.
-- One language per model (the model's, or the one chosen for the multilingual
-  model): a text in another language is read with the model's accent.
-- **Phonon 4.5m** only speaks its 9 voices of its own: with any other voice
+- A single-language model reads every text with the accent of its language.
+  Only the multilingual model speaks several.
+- **Phonon 4.5m** only speaks its 9 built-in voices: with any other voice
   (another catalog voice, a custom voice), it speaks with Tilly, and the
   status says so.
 

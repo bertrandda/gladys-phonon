@@ -99,6 +99,8 @@ export function registerIntegration(gladys, { engine, gradium }) {
     };
   });
 
+  gladys.onAction('update_model', async () => engine.updateModel(config()));
+
   gladys.onAction('restart_engine', async () => {
     // Not awaited either: the result shows in the status at the top.
     engine.apply(config(), { force: true });

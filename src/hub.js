@@ -73,6 +73,16 @@ async function isFile(path) {
 }
 
 /**
+ * The id git gives a file content: the Hub lists it for every file, and it is
+ * the only checksum of the small ones (no LFS sha256).
+ * @param {Buffer} content
+ * @returns {string}
+ */
+export function gitBlobId(content) {
+  return createHash('sha1').update(`blob ${content.length}\0`).update(content).digest('hex');
+}
+
+/**
  * Hub client bound to a models folder.
  */
 export class Hub {
@@ -93,10 +103,12 @@ export class Hub {
    * Falls back to the last answer saved on disk when the Hub is unreachable,
    * so an installed model starts offline.
    * @param {string} repo - e.g. `gradium/phonon-40m-fr`.
-   * @param {{ revision?: string, token?: string|null }} [options]
-   * @returns {Promise<{ repo: string, sha: string, gated: boolean, files: Map<string, { size?: number, sha256?: string }> }>}
+   * @param {{ revision?: string, token?: string|null, allowCached?: boolean }} [options]
+   *   allowCached: false to fail instead of answering from disk (looking for a
+   *   newer version: an old answer would pass for "up to date").
+   * @returns {Promise<{ repo: string, sha: string, gated: boolean, files: Map<string, { size?: number, sha256?: string, blobId?: string }> }>}
    */
-  async resolveRepo(repo, { revision = 'main', token = null } = {}) {
+  async resolveRepo(repo, { revision = 'main', token = null, allowCached = true } = {}) {
     const cacheFile = join(this.modelsDir, repo, `revision-${revision}.json`);
     let raw;
     try {
@@ -126,6 +138,15 @@ export class Hub {
       if (e instanceof LocalizedError) {
         throw e;
       }
+      if (!allowCached) {
+        throw new LocalizedError(
+          {
+            en: `Cannot reach Hugging Face to look for a newer version of ${repo} (${e.message}). Check the internet access of Gladys, then try again.`,
+            fr: `Impossible de joindre Hugging Face pour chercher une version plus récente de ${repo} (${e.message}). Vérifiez l'accès Internet de Gladys, puis réessayez.`,
+          },
+          { cause: e },
+        );
+      }
       try {
         raw = JSON.parse(await readFile(cacheFile, 'utf8'));
       } catch {
@@ -133,7 +154,10 @@ export class Hub {
       }
     }
     const files = new Map(
-      (raw.siblings ?? []).map((s) => [s.rfilename, { size: s.size, sha256: s.lfs?.sha256 }]),
+      (raw.siblings ?? []).map((s) => [
+        s.rfilename,
+        { size: s.size, sha256: s.lfs?.sha256, blobId: s.blobId },
+      ]),
     );
     return { repo, sha: raw.sha, gated: Boolean(raw.gated), files };
   }
@@ -146,6 +170,34 @@ export class Hub {
    */
   localPath(info, file) {
     return join(this.modelsDir, info.repo, info.sha, file);
+  }
+
+  /**
+   * The files of `latest` that differ from the installed ones: a new commit of
+   * a repo often only changes its README.
+   * @param {object} installed - The installed commit (current.json).
+   * @param {object} latest - Result of resolveRepo.
+   * @param {string[]} files - The files to compare, all of them in `latest`.
+   * @returns {Promise<string[]>}
+   */
+  async changedFiles(installed, latest, files) {
+    if (installed.sha === latest.sha) {
+      return [];
+    }
+    const changed = [];
+    for (const file of files) {
+      const { sha256, blobId } = latest.files.get(file);
+      const same = sha256
+        ? installed.files.get(file)?.sha256 === sha256
+        : await readFile(this.localPath(installed, file)).then(
+            (content) => gitBlobId(content) === blobId,
+            () => false,
+          );
+      if (!same) {
+        changed.push(file);
+      }
+    }
+    return changed;
   }
 
   /**

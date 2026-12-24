@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DEFAULT_CONFIG, normalizeConfig } from '../src/config.js';
-import { findModel, normalizeLanguage, resolveModel } from '../src/models.js';
+import { findModel, LANGUAGE_AUTO, normalizeLanguage, resolveModel } from '../src/models.js';
 
 test('normalizeConfig fills the defaults and drops empty values', () => {
   assert.deepEqual(normalizeConfig(), DEFAULT_CONFIG);
@@ -37,7 +37,21 @@ test('a single-language model speaks its language whatever the language field', 
 test('the multilingual model needs one of its languages', () => {
   assert.ok(resolveModel({ model: 'phonon-40m-multilingual', language: null }).error);
   assert.ok(resolveModel({ model: 'phonon-40m-multilingual', language: 'it' }).error);
-  assert.equal(resolveModel({ model: 'phonon-40m-multilingual', language: 'pt' }).lang, 'pt');
+  const chosen = resolveModel({ model: 'phonon-40m-multilingual', language: 'pt' });
+  assert.equal(chosen.lang, 'pt');
+  assert.equal(chosen.followUser, undefined, 'a chosen language is not overridden');
+});
+
+test('"automatic" makes the multilingual model follow the user, with a fallback', () => {
+  const auto = resolveModel(
+    normalizeConfig({ model: 'phonon-40m-multilingual', language: LANGUAGE_AUTO }),
+  );
+  assert.equal(auto.followUser, true);
+  assert.ok(auto.model.languages.includes(auto.lang));
+  // It means nothing to a model of one language.
+  const single = resolveModel({ model: 'phonon-40m-fr', language: LANGUAGE_AUTO });
+  assert.equal(single.lang, 'fr');
+  assert.equal(single.followUser, undefined);
 });
 
 test('an unknown model is a configuration error', () => {

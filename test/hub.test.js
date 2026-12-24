@@ -4,7 +4,13 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { LocalizedError } from '../src/errors.js';
-import { builtInVoices, checkpointFiles, Hub, readCheckpointConfig } from '../src/hub.js';
+import {
+  builtInVoices,
+  checkpointFiles,
+  gitBlobId,
+  Hub,
+  readCheckpointConfig,
+} from '../src/hub.js';
 import { startFakeHub } from './helpers/fakeServers.js';
 
 const CONFIG = Buffer.from(
@@ -60,6 +66,58 @@ test('resolveRepo answers from disk when the Hub is unreachable', async () => {
     assert.match(e.messages.fr, /Impossible de joindre Hugging Face/);
     return true;
   });
+});
+
+test('resolveRepo fails rather than answer from disk when asked for the latest', async () => {
+  await hub.resolveRepo('gradium/phonon-31m-en');
+  const offline = new Hub({ modelsDir: dir, hubUrl: 'http://127.0.0.1:9' });
+  await assert.rejects(
+    offline.resolveRepo('gradium/phonon-31m-en', { allowCached: false }),
+    /Cannot reach Hugging Face to look for a newer version/,
+  );
+});
+
+test('changedFiles compares contents, not commits', async (t) => {
+  const own = await mkdtemp(join(tmpdir(), 'phonon-hub-'));
+  t.after(() => rm(own, { recursive: true, force: true }));
+  const hub = new Hub({ modelsDir: own, hubUrl: fake.url });
+  const installed = await hub.resolveRepo('gradium/phonon-31m-en');
+  const files = ['config.json', 'tokenizer.json', 'model.q8.gguf', 'default-voice.safetensors'];
+  for (const file of files) {
+    await hub.ensureFile(installed, file);
+  }
+  const latest = (changes = {}) => ({
+    ...installed,
+    sha: 'zzz',
+    files: new Map([...installed.files, ...Object.entries(changes)]),
+  });
+  assert.deepEqual(await hub.changedFiles(installed, installed, files), []);
+  assert.deepEqual(
+    await hub.changedFiles(installed, latest({ 'README.md': { blobId: 'new' } }), files),
+    [],
+    'a new commit that only changes the README',
+  );
+  assert.deepEqual(
+    await hub.changedFiles(
+      installed,
+      latest({
+        'model.q8.gguf': { size: 4096, sha256: '1'.repeat(64) },
+        // Same size, no sha256: only its git id tells.
+        'config.json': {
+          size: CONFIG.length,
+          blobId: gitBlobId(Buffer.alloc(CONFIG.length, 32)),
+        },
+      }),
+      files,
+    ),
+    ['config.json', 'model.q8.gguf'],
+  );
+  // An installation of 1.0.0 recorded no git id: the local file is read.
+  for (const meta of installed.files.values()) {
+    delete meta.blobId;
+  }
+  const again = await hub.resolveRepo('gradium/phonon-31m-en');
+  assert.deepEqual(await hub.changedFiles(installed, { ...again, sha: 'zzz' }, files), []);
 });
 
 test('resolveRepo reports a missing repo', async () => {

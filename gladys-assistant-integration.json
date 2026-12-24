@@ -15,7 +15,7 @@
   "containers": [
     {
       "name": "phonon",
-      "docker_image": "ghcr.io/gradium-ai/ptts-openai-server:0.9.0",
+      "docker_image": "ghcr.io/gradium-ai/ptts-openai-server:0.10.1",
       "start": "manual",
       "volumes": ["/models"],
       "memory_mb": 1024,
@@ -60,7 +60,7 @@
       "type": "select",
       "label": { "en": "Model", "fr": "Modèle" },
       "description": {
-        "en": "Each 40m model speaks one language. The multilingual one speaks French, English, German, Spanish and Portuguese: pick its language below. Phonon 13.3m, 6.8m and 4.5m are smaller English models, faster on a modest machine; Phonon 4.5m only speaks its 9 voices of its own.",
+        "en": "Each 40m model speaks one language. The multilingual one speaks French, English, German, Spanish and Portuguese: pick its language below. Phonon 13.3m, 6.8m and 4.5m are smaller English models, faster on a modest machine; Phonon 4.5m only speaks its 9 built-in voices.",
         "fr": "Chaque modèle 40m parle une langue. Le multilingue parle français, anglais, allemand, espagnol et portugais : choisissez sa langue ci-dessous. Phonon 13.3m, 6.8m et 4.5m sont des modèles anglais plus petits, plus rapides sur une machine modeste ; Phonon 4.5m ne parle qu'avec ses 9 voix intégrées."
       },
       "required": true,
@@ -201,7 +201,7 @@
         {
           "value": "phonon-4.5m-en-9voices",
           "label": {
-            "en": "Phonon 4.5m · English, 9 voices of its own (12 MB, Hugging Face account)",
+            "en": "Phonon 4.5m · English, 9 built-in voices (12 MB, Hugging Face account)",
             "fr": "Phonon 4.5m · Anglais, 9 voix intégrées (12 Mo, compte Hugging Face)"
           }
         }
@@ -215,10 +215,17 @@
         "fr": "Langue (modèle multilingue uniquement)"
       },
       "description": {
-        "en": "How numbers, dates and symbols are read out. Ignored by the single-language models.",
-        "fr": "Façon de lire les nombres, les dates et les symboles. Ignoré par les modèles d'une seule langue."
+        "en": "How numbers, dates and symbols are read out. Automatic follows the language of the user Gladys speaks to; a scene uses the first administrator's. Choose a language if your scenes are written in another one. Ignored by the single-language models.",
+        "fr": "Façon de lire les nombres, les dates et les symboles. Automatique suit la langue de l'utilisateur à qui Gladys parle ; une scène prend celle du premier administrateur. Choisissez une langue si vos scènes sont écrites dans une autre. Ignoré par les modèles d'une seule langue."
       },
       "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic (the user's language)",
+            "fr": "Automatique (langue de l'utilisateur)"
+          }
+        },
         { "value": "fr", "label": { "en": "French", "fr": "Français" } },
         { "value": "en", "label": { "en": "English", "fr": "Anglais" } },
         { "value": "de", "label": { "en": "German", "fr": "Allemand" } },
@@ -241,7 +248,7 @@
       "type": "section",
       "label": { "en": "Voice", "fr": "Voix" },
       "description": {
-        "en": "Choose the model's own voice or one of the voices of the Phonon catalog: listen to them on the demo page first. Only the selected voice is downloaded. Every voice works with every model, but sounds best in its own language. You can also use a voice you designed or cloned in Gradium Studio. Phonon 4.5m only speaks its 9 voices of its own: Tilly (its default voice), Reuben, Sterling, Russell, Toby, Harper, Marlowe, Brooklyn and Freya; with any other voice, it speaks with Tilly.",
+        "en": "Choose the model's own voice or one of the voices of the Phonon catalog: listen to them on the demo page first. Only the selected voice is downloaded. Every voice works with every model, but sounds best in its own language. You can also use a voice you designed or cloned in Gradium Studio. Phonon 4.5m only speaks its 9 built-in voices: Tilly (its default voice), Reuben, Sterling, Russell, Toby, Harper, Marlowe, Brooklyn and Freya; with any other voice, it speaks with Tilly.",
         "fr": "Choisissez la voix du modèle ou l'une des voix du catalogue Phonon : écoutez-les d'abord sur la page de démonstration. Seule la voix choisie est téléchargée. Toutes les voix fonctionnent avec tous les modèles, mais sonnent mieux dans leur langue. Vous pouvez aussi utiliser une voix créée ou clonée dans Gradium Studio. Phonon 4.5m ne parle qu'avec ses 9 voix intégrées : Tilly (sa voix par défaut), Reuben, Sterling, Russell, Toby, Harper, Marlowe, Brooklyn et Freya ; avec toute autre voix, il parle avec Tilly."
       },
       "links": [
@@ -1513,6 +1520,18 @@
       "description": {
         "en": "Shows the ID of every voice of your Gradium account (needs the Gradium API key, saved).",
         "fr": "Affiche l'identifiant de chaque voix de votre compte Gradium (nécessite la clé API Gradium, enregistrée)."
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "key": "update_model",
+      "label": {
+        "en": "Update the model",
+        "fr": "Mettre à jour le modèle"
+      },
+      "description": {
+        "en": "Looks on Hugging Face for a newer version of the installed model, and downloads it if there is one. An installed model never changes otherwise.",
+        "fr": "Cherche sur Hugging Face une version plus récente du modèle installé, et la télécharge s'il y en a une. Sans cela, un modèle installé ne change jamais."
       },
       "timeout_seconds": 30
     },

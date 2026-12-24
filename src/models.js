@@ -15,6 +15,13 @@
 // cover more (src/voiceLabels.js names them all).
 export const MULTILINGUAL_LANGUAGES = ['fr', 'en', 'de', 'es', 'pt'];
 
+// `language` value of the multilingual model that follows the language Gladys
+// sends with each text (stored in the configuration: it never changes).
+export const LANGUAGE_AUTO = 'auto';
+// What it speaks when Gladys sends none, or one the model does not speak: the
+// default of the server image.
+const AUTO_FALLBACK = 'en';
+
 const NC = 'CC BY-NC 4.0';
 
 export const MODELS = [
@@ -203,8 +210,10 @@ export function normalizeLanguage(language) {
 /**
  * The model and normalization language the configuration asks for.
  * @param {{ model?: string|null, language?: string|null }} config - Normalized config.
- * @returns {{ model: object, lang: string } | { error: { en: string, fr: string } } | null}
+ * @returns {{ model: object, lang: string, followUser?: true } | { error: { en: string, fr: string } } | null}
  *   `null` while no model is selected (the integration stays unusable).
+ *   `followUser`: each text is read in the language of its request when the
+ *   model speaks it, `lang` being the fallback.
  */
 export function resolveModel(config) {
   if (!config.model) {
@@ -221,6 +230,9 @@ export function resolveModel(config) {
   }
   if (model.languages.length === 1) {
     return { model, lang: model.languages[0] };
+  }
+  if (config.language === LANGUAGE_AUTO) {
+    return { model, lang: AUTO_FALLBACK, followUser: true };
   }
   const lang = normalizeLanguage(config.language);
   if (!lang || !model.languages.includes(lang)) {

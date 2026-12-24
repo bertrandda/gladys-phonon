@@ -6,6 +6,7 @@
 
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
+import { gitBlobId } from '../../src/hub.js';
 
 /**
  * One MPEG-2 Layer III frame as LAME writes the speech server's audio: mono,
@@ -56,7 +57,7 @@ async function readBody(req) {
  * Fake Hub. `repos`: `{ 'owner/name': { sha, gated, files: { path: Buffer } } }`.
  * A gated repo serves its files only with `Authorization: Bearer good-token`
  * (401 without a token, 403 with another one); its listing is public, like on
- * the real Hub.
+ * the real Hub. `repos` is returned: a test may publish a new commit in it.
  */
 export async function startFakeHub(repos) {
   const requests = [];
@@ -78,7 +79,11 @@ export async function startFakeHub(repos) {
           siblings: Object.entries(repo.files).map(([rfilename, data]) => ({
             rfilename,
             size: data.length,
-            lfs: { sha256: createHash('sha256').update(data).digest('hex'), size: data.length },
+            blobId: gitBlobId(data),
+            // Only the large files have a sha256 on the real Hub.
+            lfs: rfilename.endsWith('.json')
+              ? null
+              : { sha256: createHash('sha256').update(data).digest('hex'), size: data.length },
           })),
         }),
       );
@@ -97,7 +102,7 @@ export async function startFakeHub(repos) {
     res.setHeader('content-length', data.length);
     return res.end(data);
   });
-  return { ...server, requests };
+  return { ...server, requests, repos };
 }
 
 /**

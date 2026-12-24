@@ -38,9 +38,10 @@ Gladys core ──WebSocket: tts.synthesize / command-result──► main conta
   to 256 MB and half a CPU). Its API streams MP3, which lets a synthesis that runs late hand back
   the speech produced so far.
 - The main container downloads the checkpoint from Hugging Face, pinned to the commit of its first
-  download, and the selected voice only, then starts the server on that local folder. The Hugging
-  Face token and the Gradium API key never leave the main container, the progress and the errors
-  show in the Configuration screen, and the previous voice keeps speaking during a download.
+  download (until the administrator runs "Update the model"), and the selected voice only, then
+  starts the server on that local folder. The Hugging Face token and the Gradium API key never leave
+  the main container, the progress and the errors show in the Configuration screen, and the previous
+  voice keeps speaking during a download.
 
 | File                                                 | Role                                                          |
 | ---------------------------------------------------- | ------------------------------------------------------------- |
